@@ -1,1554 +1,1013 @@
 <!DOCTYPE html>
 <html lang="pl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKS TSz Zieloni Zielonka | Klub Szachowy z tradycją od 2005 r. — szachymarki.pl</title>
-    <meta name="description" content="Oficjalna strona klubu szachowego UKS TSz Zieloni Zielonka (Marki / Zielonka). Wiadomości, galeria, 3 grupy treningowe, zagadka dnia oraz zapisy na zajęcia.">
-
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: {
-                            950: '#0B1912',
-                            900: '#132A1E',
-                            800: '#1E402E',
-                            700: '#28543D',
-                            100: '#E8F0EC',
-                        },
-                        ivory: {
-                            50: '#FDFCFA',
-                            100: '#FAF8F3',
-                            200: '#F2EDE2',
-                            300: '#E5DEC9',
-                        },
-                        gold: {
-                            400: '#D8B16A',
-                            500: '#C89D54',
-                            600: '#B0853E',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'elegant': '0 20px 40px -15px rgba(19, 42, 30, 0.08)',
-                        'gold': '0 10px 25px -5px rgba(200, 157, 84, 0.35)',
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKS TSz Zieloni Zielonka — Klub Szachowy | szachymarki.pl</title>
+  <meta name="description" content="Uczniowski Klub Sportowy Towarzystwo Szachowe Zieloni Zielonka. Zajęcia szachowe w Markach przy ul. Lipowej 2E dla dzieci, młodzieży i dorosłych." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0b1911',
+              900: '#102418',
+              800: '#163322',
+              700: '#1f4730',
+              600: '#285c3e',
+            },
+            cream: {
+              50: '#fcfbf8',
+              100: '#f6f3eb',
+              200: '#ebe5d5',
+            },
+            gold: {
+              400: '#d4b26a',
+              500: '#c29b48',
+              600: '#a37e32',
+            },
+            emeraldClub: '#22a34a'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
         }
-    </script>
-    <style>
-        /* Subtelny wzór szachownicy na jasnym tle */
-        .chess-bg-pattern {
-            background-image:
-                linear-gradient(45deg, rgba(200, 157, 84, 0.06) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(200, 157, 84, 0.06) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(200, 157, 84, 0.06) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(200, 157, 84, 0.06) 75%);
-            background-size: 48px 48px;
-            background-position: 0 0, 0 24px, 24px -24px, -24px 0;
-        }
-
-        /* Subtelny wzór szachownicy na ciemnym tle */
-        .chess-dark-pattern {
-            background-image:
-                linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
-            background-size: 64px 64px;
-            background-position: 0 0, 0 32px, 32px -32px, -32px 0;
-        }
-
-        /* Animacja podświetlenia zaznaczonego pola na szachownicy */
-        @keyframes pulseGold {
-            0%, 100% { box-shadow: inset 0 0 0 3px #C89D54; }
-            50% { box-shadow: inset 0 0 0 5px #E5C17B; }
-        }
-        .square-selected {
-            animation: pulseGold 1.5s infinite;
-            background-color: rgba(200, 157, 84, 0.35) !important;
-        }
-
-        /* Rygorystycznie kwadratowa ramka szachownicy 1:1 bez rozciągania w pionie */
-        .board-frame {
-            align-self: center;
-            width: 100%;
-            max-width: 460px;
-            aspect-ratio: 1 / 1;
-            height: auto;
-            box-sizing: border-box;
-            display: grid;
-            grid-template-rows: auto minmax(0, 1fr) auto;
-        }
-
-        /* Siatka 8x8 z identycznymi kwadratowymi polami */
-        .chessboard-grid {
-            width: 100%;
-            height: 100%;
-            aspect-ratio: 1 / 1;
-            display: grid;
-            grid-template-columns: repeat(8, minmax(0, 1fr));
-            grid-template-rows: repeat(8, minmax(0, 1fr));
-            box-sizing: border-box;
-        }
-
-        .chess-square {
-            aspect-ratio: 1 / 1;
-            width: 100%;
-            height: 100%;
-            min-width: 0;
-            min-height: 0;
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fcfbf8;
+      color: #16221b;
+    }
+    .chess-pattern {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 44px 44px;
+      background-position: 0 0, 0 22px, 22px -22px, -22px 0;
+    }
+  </style>
 </head>
-<body class="bg-ivory-100 text-forest-900 font-sans antialiased selection:bg-gold-500 selection:text-white">
+<body class="font-sans antialiased selection:bg-forest-800 selection:text-white">
 
-    <!-- ==================== 1. GÓRNY PASEK NAWIGACJI ==================== -->
-    <header class="sticky top-0 z-50 bg-forest-900/95 backdrop-blur-md border-b border-forest-800 text-ivory-100 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo klubu -->
-                <a href="#" class="flex items-center gap-3.5 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-forest-950 shadow-gold group-hover:scale-105 transition-transform">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M19 22H5v-2h14v2M17.16 8.26A4.96 4.96 0 0 0 15 5.17V3h-2v1.34c-.68-.22-1.41-.34-2.17-.34C7.61 4 5 6.61 5 9.83c0 1.48.55 2.83 1.46 3.86L5 18h14l-1.42-4.26c1.05-1.15 1.58-2.73 1.4-4.38-.07-.4-.23-.77-.42-1.1M11 8c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="block font-serif font-bold text-lg sm:text-xl tracking-tight text-white leading-none">
-                            UKS TSz Zieloni
-                        </span>
-                        <span class="block text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1">
-                            Zielonka • Marki
-                        </span>
-                    </div>
-                </a>
+  <!-- NAWIGACJA -->
+  <header class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-forest-900 border border-emeraldClub/40 flex items-center justify-center overflow-hidden shadow-md">
+          <img
+            src="logo.png"
+            alt="Logo UKS TSz Zieloni Zielonka"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="w-full h-full items-center justify-center bg-neutral-900 text-emeraldClub font-bold text-lg">♞</div>
+        </div>
+        <div>
+          <span class="block font-serif text-lg sm:text-2xl font-bold tracking-tight leading-none text-white group-hover:text-gold-400 transition">UKS TSz Zieloni</span>
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1">Zielonka • Marki</span>
+        </div>
+      </a>
 
-                <!-- Linki nawigacyjne (Desktop) -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ivory-200" aria-label="Nawigacja główna">
-                    <a href="#o-klubie" class="hover:text-gold-400 transition-colors py-2">O klubie</a>
-                    <a href="#wiadomosci" class="hover:text-gold-400 transition-colors py-2">Wiadomości</a>
-                    <a href="#galeria" class="hover:text-gold-400 transition-colors py-2">Galeria</a>
-                    <a href="#grafik" class="hover:text-gold-400 transition-colors py-2">Grafik zajęć</a>
-                    <a href="#oferta" class="hover:text-gold-400 transition-colors py-2">Oferta</a>
-                    <a href="#zagadka" class="hover:text-gold-400 transition-colors py-2">Zagadka dnia</a>
-                    <a href="#kontakt" class="hover:text-gold-400 transition-colors py-2">Kontakt</a>
-                </nav>
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-stone-200">
+        <a href="#o-klubie" class="hover:text-gold-400 transition">O klubie</a>
+        <a href="#wiadomosci" class="hover:text-gold-400 transition">Wiadomości</a>
+        <a href="galeria.html" class="hover:text-gold-400 transition">Galeria</a>
+        <a href="#grafik" class="hover:text-gold-400 transition">Grafik zajęć</a>
+        <a href="#oferta" class="hover:text-gold-400 transition">Oferta</a>
+        <a href="#zagadka" class="hover:text-gold-400 transition">Zagadka dnia</a>
+        <a href="#kontakt" class="hover:text-gold-400 transition">Kontakt</a>
+      </nav>
 
-                <!-- Przycisk CTA + Hamburger -->
-                <div class="flex items-center gap-3">
-                    <a href="#zapisy" class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-gold transition-all transform hover:-translate-y-0.5">
-                        <span>Zapisz się na zajęcia</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="https://www.facebook.com/people/UKS-TSz-Zieloni-Zielonka/61596424238570/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook UKS TSz Zieloni Zielonka"
+          title="Odwiedź nasz profil na Facebooku"
+          class="inline-flex items-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm px-3.5 sm:px-4 py-2.5 rounded-full transition shadow-lg shadow-[#1877F2]/30 ring-1 ring-white/20"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+          </svg>
+          <span class="hidden sm:inline">Facebook</span>
+        </a>
+        <a href="#zapisy" class="hidden md:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm px-5 py-2.5 rounded-full transition shadow-lg shadow-black/20">
+          Zapisz się na zajęcia
+          <span aria-hidden="true">→</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" class="xl:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-                    <button id="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-forest-800 text-ivory-100 hover:bg-forest-700 focus:outline-none">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
+    <!-- Menu mobilne -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-forest-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#o-klubie" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">O klubie</a>
+      <a href="#wiadomosci" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Wiadomości</a>
+      <a href="galeria.html" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-gold-400 font-semibold">Galeria</a>
+      <a href="#grafik" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Grafik zajęć</a>
+      <a href="#oferta" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Oferta</a>
+      <a href="#zagadka" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Zagadka dnia</a>
+      <a href="#kontakt" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Kontakt</a>
+      <a
+        href="https://www.facebook.com/people/UKS-TSz-Zieloni-Zielonka/61596424238570/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold shadow-md"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+        </svg>
+        <span>Odwiedź nasz Facebook</span>
+      </a>
+      <a href="#zapisy" class="mt-2 block text-center bg-gold-500 text-forest-950 font-bold py-3 rounded-xl">Zapisz się na zajęcia →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-forest-950 chess-pattern text-white overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-forest-950 via-forest-900/95 to-forest-800/80 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-gold-400 text-xs font-semibold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-emeraldClub"></span>
+            Szkolenie szachowe • Marki i Zielonka
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            Królewska gra, która buduje <span class="text-gold-400 italic">charakter i strategię</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed">
+            Uczniowski Klub Sportowy Towarzystwo Szachowe <strong class="text-white">„Zieloni” Zielonka</strong>. Prowadzimy stacjonarne zajęcia szachowe w Markach dla dzieci stawiających pierwsze kroki, juniorów turniejowych oraz zawodników ligowych.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#zapisy" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold px-7 py-4 rounded-full transition shadow-xl shadow-black/25">
+              Zapisz się na lekcję próbną
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#grafik" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold px-7 py-4 rounded-full transition">
+              Zobacz grafik zajęć
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-gold-400">2005</span>
+              <span class="text-xs text-stone-300">Tradycja szkolenia</span>
             </div>
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-gold-400">3 grupy</span>
+              <span class="text-xs text-stone-300">Poziomy zaawansowania</span>
+            </div>
+            <div>
+              <span class="block font-serif text-3xl sm:text-4xl font-bold text-gold-400">PZSzach</span>
+              <span class="text-xs text-stone-300">Kategorie i turnieje</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Menu Mobilne -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-forest-900 border-t border-forest-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#o-klubie" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">O klubie</a>
-            <a href="#wiadomosci" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Wiadomości</a>
-            <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Galeria</a>
-            <a href="#grafik" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Grafik zajęć</a>
-            <a href="#oferta" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Oferta</a>
-            <a href="#zagadka" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Zagadka dnia</a>
-            <a href="#kontakt" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory-100 hover:bg-forest-800 hover:text-gold-400">Kontakt</a>
-            <div class="pt-2">
-                <a href="#zapisy" class="mobile-link block w-full text-center bg-gold-500 text-forest-950 font-bold py-3.5 rounded-xl shadow-gold">
-                    Zapisz się na zajęcia
-                </a>
+        <!-- Prawa kolumna: Filozofia klubu + Siedziba zajęć -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-forest-900/90 chess-pattern border border-white/15 rounded-3xl p-7 sm:p-9 shadow-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-[11px] font-bold uppercase tracking-widest mb-5">
+              Filozofia klubu
+            </span>
+            <blockquote class="font-serif italic text-2xl sm:text-3xl font-semibold leading-snug text-white">
+              „Szachy uczą cierpliwości, koncentracji oraz odpowiedzialności za każdy wykonany ruch.”
+            </blockquote>
+            <div class="mt-7 pt-6 border-t border-white/15 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-neutral-900 border border-emeraldClub/40 overflow-hidden shrink-0 flex items-center justify-center">
+                <img
+                  src="logo.png"
+                  alt="Logo Zieloni Zielonka"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span style="display:none;" class="text-emeraldClub text-xl">♞</span>
+              </div>
+              <div>
+                <p class="font-bold text-white leading-tight">UKS TSz Zieloni Zielonka</p>
+                <p class="text-xs text-gold-400 mt-0.5">Szkolimy od 2005 roku • szachymarki.pl</p>
+              </div>
             </div>
+          </div>
+
+          <a
+            href="https://maps.app.goo.gl/ScqvtAX9UWpciN248"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between gap-4 bg-cream-50 hover:bg-white text-forest-950 rounded-2xl p-5 shadow-xl border border-stone-200/80 transition group"
+          >
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0 group-hover:bg-forest-800 group-hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-forest-700">Siedziba zajęć (Otwórz mapę)</span>
+                <span class="block font-bold text-base text-forest-950 mt-0.5">ul. Lipowa 2E, 05-270 Marki</span>
+              </div>
+            </div>
+            <span class="text-forest-800 font-bold text-sm group-hover:translate-x-1 transition">Mapa →</span>
+          </a>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 2. SEKCJA HERO ==================== -->
-    <section class="relative bg-forest-900 chess-dark-pattern text-ivory-100 overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-10 w-80 h-80 bg-forest-700/30 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- O KLUBIE -->
+  <section id="o-klubie" class="py-20 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">O klubie i osiągnięciach</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 mt-2">
+          Miejsce, gdzie pasja zamienia się w sportowy rozwój
+        </h2>
+        <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">
+          UKS TSz Zieloni Zielonka zrzesza miłośników królewskiej gry z Marek, Zielonki oraz okolicznych miejscowości. Łączymy przyjazną, kameralną atmosferę zajęć z profesjonalnym przygotowaniem turniejowym i możliwością zdobywania kategorii szachowych PZSzach.
+        </p>
+      </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-                <!-- Lewa kolumna: Hasło i opis -->
-                <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800/90 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-                        <span>UKS TSz Zieloni Zielonka • szachymarki.pl</span>
-                    </div>
-
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight">
-                        Królewska gra z tradycją <span class="text-gold-400 italic">od 2005 roku</span>
-                    </h1>
-
-                    <p class="text-ivory-200/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Klub szachowy <strong>UKS TSz Zieloni Zielonka</strong> szkoli dzieci, młodzież i dorosłych, łącząc pasję do szachów z wysokim poziomem sportowym. W naszych dziejach zapisaliśmy występy w <strong>I Lidze DMP (2022)</strong> oraz reprezentowanie barw klubu przez arcymistrza <strong>Radosława Jedynaka</strong>.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#grafik" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold px-7 py-4 rounded-xl shadow-gold transition-all transform hover:-translate-y-0.5 text-base">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <span>Sprawdź grafik zajęć</span>
-                        </a>
-                        <a href="#wiadomosci" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-800/80 hover:bg-forest-700 text-white border border-forest-700 font-semibold px-7 py-4 rounded-xl transition-all text-base">
-                            <span>Komunikaty i turnieje</span>
-                        </a>
-                        <a href="#galeria" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-950/70 hover:bg-forest-800 text-gold-400 border border-gold-500/30 font-semibold px-6 py-4 rounded-xl transition-all text-base">
-                            <span>Galeria</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Prawa kolumna: Karta wyróżników i osiągnięć klubu -->
-                <div class="lg:col-span-5">
-                    <div class="bg-forest-800/75 backdrop-blur-md border border-gold-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-                        <div class="absolute top-4 right-5 text-gold-500/10 pointer-events-none select-none" aria-hidden="true">
-                            <svg class="w-28 h-28" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 22H5v-2h14v2M13 2h-2v2H9v2h2v2.09c-2.84.48-5 2.94-5 5.91 0 1.48.55 2.83 1.46 3.86L6 18h12l-1.46-4.14A5.96 5.96 0 0 0 18 10c0-2.97-2.16-5.43-5-5.91V2Z"/>
-                            </svg>
-                        </div>
-
-                        <div class="flex items-center justify-between border-b border-forest-700 pb-4 mb-6">
-                            <div>
-                                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Historia i klasa sportowa</p>
-                                <h2 class="font-serif text-xl font-bold text-white mt-0.5">UKS TSz Zieloni Zielonka</h2>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold border border-gold-500/30">
-                                Od 2005 r.
-                            </span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-forest-900/70 border border-forest-700/70">
-                                <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 font-serif font-bold text-lg">
-                                    2005
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-white text-sm sm:text-base">Tradycja od 2005 roku</h3>
-                                    <p class="text-xs sm:text-sm text-ivory-200/80 mt-0.5">Ponad dwie dekady szkolenia szachowego i popularyzacji gry w Zielonce oraz Markach.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-forest-900/70 border border-forest-700/70">
-                                <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 font-serif font-bold text-xs text-center leading-tight">
-                                    I LIGA<br>2022
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-white text-sm sm:text-base">Występy w I Lidze DMP (2022)</h3>
-                                    <p class="text-xs sm:text-sm text-ivory-200/80 mt-0.5">Start drużyny klubowej w I Lidze Drużynowych Mistrzostw Polski w 2022 roku.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-forest-900/70 border border-forest-700/70">
-                                <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 font-serif font-bold text-base">
-                                    GM
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-white text-sm sm:text-base">Arcymistrz Radosław Jedynak</h3>
-                                    <p class="text-xs sm:text-sm text-ivory-200/80 mt-0.5">Wybitny arcymistrz szachowy związany z barwami klubu i środowiskiem szachowym.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 pt-4 border-t border-forest-700 flex flex-wrap items-center justify-between gap-2 text-xs text-ivory-200/75">
-                            <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 underline decoration-gold-500/40 transition-colors">
-                                ul. Lipowa 2E, 05-270 Marki
-                            </a>
-                            <a href="tel:+48501353085" class="text-gold-400 hover:underline font-semibold">+48 501 353 085</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+      <div class="grid md:grid-cols-3 gap-7 mt-12">
+        <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-5">♔</div>
+          <h3 class="font-bold text-xl text-forest-950">Szkolenie od podstaw</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mt-2.5">
+            Wprowadzamy najmłodszych w świat szachów poprzez zadania taktyczne, gry szkoleniowe oraz naukę logicznego planowania bez presji.
+          </p>
         </div>
-    </section>
 
-    <!-- ==================== 3. SEKCJA O KLUBIE I OSIĄGNIĘCIA ==================== -->
-    <section id="o-klubie" class="py-20 lg:py-28 bg-ivory-100 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-                <!-- Lewa kolumna wizualna: Karta filozofii klubu + niezależna plakietka SIEDZIBA ZAJĘĆ -->
-                <div class="lg:col-span-5 order-2 lg:order-1 space-y-4">
-                    <div class="bg-forest-900 rounded-3xl p-7 sm:p-8 text-ivory-100 shadow-elegant relative overflow-hidden">
-                        <div class="chess-dark-pattern absolute inset-0 opacity-60"></div>
-                        <div class="relative z-10 space-y-6">
-                            <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider">
-                                Filozofia Klubu
-                            </span>
-                            <blockquote class="font-serif text-2xl sm:text-3xl italic leading-snug text-white">
-                                „Szachy uczą cierpliwości, koncentracji oraz odpowiedzialności za każdy wykonany ruch.”
-                            </blockquote>
-                            <div class="pt-4 border-t border-forest-700 flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-gold-500 text-forest-950 font-serif font-bold flex items-center justify-center text-xl shrink-0">
-                                    ♞
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="font-bold text-white text-sm">UKS TSz Zieloni Zielonka</p>
-                                    <p class="text-xs text-gold-400">Szkolimy od 2005 roku • szachymarki.pl</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Plakietka siedziby zajęć umieszczona czysto poniżej karty, bez nachodzenia na treść -->
-                    <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" aria-label="Siedziba zajęć: ul. Lipowa 2E, 05-270 Marki — otwórz w Google Maps" class="flex items-center justify-between gap-4 bg-white hover:bg-ivory-50 border border-ivory-300 hover:border-gold-500 rounded-2xl p-4 sm:p-5 shadow-elegant transition-all group">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="w-11 h-11 rounded-xl bg-forest-100 group-hover:bg-gold-500/20 text-forest-900 flex items-center justify-center shrink-0 transition-colors">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-xs text-gold-600 font-bold uppercase tracking-wider">Siedziba zajęć</p>
-                                <p class="font-bold text-forest-900 text-sm sm:text-base group-hover:text-forest-700 transition-colors">ul. Lipowa 2E, 05-270 Marki</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex items-center gap-1 text-xs font-bold text-forest-900 group-hover:text-gold-600 shrink-0">
-                            <span>Mapa</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </span>
-                    </a>
-                </div>
-
-                <!-- Prawa kolumna tekstowa -->
-                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
-                    <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em]">
-                        <span class="w-8 h-[2px] bg-gold-500"></span>
-                        <span>O klubie i osiągnięcia</span>
-                    </div>
-
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900 leading-tight">
-                        Doświadczenie ligowe i szkolenie młodych talentów
-                    </h2>
-
-                    <p class="text-forest-800/90 text-base sm:text-lg leading-relaxed">
-                        <strong>UKS TSz Zieloni Zielonka</strong> to klub szachowy z bogatą historią sięgającą <strong>2005 roku</strong>. Zajęcia stacjonarne prowadzimy w Markach przy <strong>ul. Lipowej 2E</strong>, budując silne środowisko szachowe dla dzieci, młodzieży oraz bardziej doświadczonych zawodników.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-                        <div class="bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500/50 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center font-bold text-xs mb-3">
-                                2005
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-forest-900">Ponad 20 lat działalności</h3>
-                            <p class="text-sm text-forest-800/80 mt-1.5 leading-relaxed">
-                                Od 2005 roku rozwijamy szachy młodzieżowe i turniejowe, łącząc systematyczną pracę szkoleniową z kulturą sportową.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500/50 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center font-bold text-xs mb-3">
-                                I LIGA
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-forest-900">I Liga DMP (2022)</h3>
-                            <p class="text-sm text-forest-800/80 mt-1.5 leading-relaxed">
-                                W 2022 roku klub zaznaczył swoją obecność na wysokim szczeblu rozgrywek drużynowych, występując w I Lidze Drużynowych Mistrzostw Polski.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500/50 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center font-serif font-bold mb-3">
-                                GM
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-forest-900">GM Radosław Jedynak</h3>
-                            <p class="text-sm text-forest-800/80 mt-1.5 leading-relaxed">
-                                Z historią klubu związany jest arcymistrz szachowy Radosław Jedynak — znakomity zawodnik i postać ceniona w polskim środowisku szachowym.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500/50 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-forest-900">Kategorie i Turnieje</h3>
-                            <p class="text-sm text-forest-800/80 mt-1.5 leading-relaxed">
-                                Przygotowujemy zawodników do zdobywania kategorii szachowych PZSzach oraz startów w mistrzostwach i turniejach okręgowych.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+        <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-forest-900 text-emeraldClub flex items-center justify-center font-serif text-2xl font-bold mb-5">♞</div>
+          <h3 class="font-bold text-xl text-forest-950">Starty turniejowe i liga</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mt-2.5">
+            Nasi zawodnicy regularnie reprezentują klub w Mistrzostwach Mazowsza, turniejach klasyfikacyjnych oraz rozgrywkach drużynowych.
+          </p>
         </div>
-    </section>
 
-    <!-- ==================== 4. SEKCJA WIADOMOŚCI I AKTUALNOŚCI ==================== -->
-    <section id="wiadomosci" class="py-20 lg:py-28 bg-white border-y border-ivory-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Nagłówek sekcji wiadomości -->
-            <div class="max-w-3xl mb-10">
-                <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] mb-3">
-                    <span class="w-6 h-[2px] bg-gold-500"></span>
-                    <span>Wiadomości i aktualności</span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
-                    Grudniowe Mistrzostwa Mazowsza Juniorów
-                </h2>
-                <p class="text-forest-800/90 mt-4 text-base sm:text-lg leading-relaxed">
-                    Drodzy Rodzice, zapraszamy zawodników na grudniowe Mistrzostwa Mazowsza Juniorów. W obu turniejach prawo startu mają zawodnicy zarejestrowani w Centralnym Rejestrze PZSzach w województwie mazowieckim. Prosimy o przekazanie informacji zawodnikom i rodzicom.
-                </p>
-            </div>
-
-            <!-- Wyróżniona belka warunku uczestnictwa -->
-            <div class="mb-10 p-5 sm:p-6 rounded-2xl bg-forest-900 text-ivory-100 border border-gold-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-3.5">
-                    <span class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold shrink-0">!</span>
-                    <p class="text-sm sm:text-base leading-relaxed">
-                        <strong>Warunek startu w obu turniejach:</strong> prawo udziału mają zawodnicy zarejestrowani w <strong>Centralnym Rejestrze PZSzach w województwie mazowieckim</strong>.
-                    </p>
-                </div>
-                <a href="#kontakt" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs sm:text-sm transition-colors">
-                    Pytania do klubu
-                </a>
-            </div>
-
-            <!-- Dwie karty turniejów z możliwością rozwinięcia pełnych szczegółów -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-                <!-- TURNIEJ 1: 5 GRUDNIA 2026 r. - ŁOCHÓW (SZACHY SZYBKIE) -->
-                <article class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border-2 border-gold-500/40 shadow-elegant flex flex-col justify-between">
-                    <div class="space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-ivory-200">
-                            <span class="px-3.5 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-bold uppercase tracking-wider">
-                                Turniej 1 • Szachy Szybkie (Rapid)
-                            </span>
-                            <span class="text-sm font-bold text-forest-900">
-                                Sobota, 5 grudnia 2026 r.
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-2xl font-bold text-forest-900 leading-snug">
-                            1. Mistrzostwa Mazowsza Juniorów w Szachach Szybkich – sobota 5 grudnia 2026 r.
-                        </h3>
-
-                        <div class="space-y-3 text-sm text-forest-900">
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Miejsce</span>
-                                <span class="mt-0.5 block font-medium">ARCHE Pałac i Folwark Łochów, Sala Ceglarza, ul. M. Konopnickiej 10, 07-130 Łochów</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                    <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Organizator</span>
-                                    <span class="mt-0.5 block font-semibold">KS Gambit Niedźwiedzia</span>
-                                </div>
-                                <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                    <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Limit miejsc</span>
-                                    <span class="mt-0.5 block font-semibold">250 zawodników</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Rozwijane pełne szczegóły turnieju 1 -->
-                        <div id="details-rapid" class="hidden space-y-3 text-sm text-forest-900 pt-1">
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Grupy, rundy, tempo i ocena</span>
-                                <span class="mt-0.5 block">Grupy: do 9, 11, 13, 15 i 18 lat; 9 rund, tempo 10 min + 5 s, ocena rankingowa FIDE (rapid)</span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Wpisowe</span>
-                                <span class="mt-0.5 block">65 zł przy zapisie do 2 grudnia (23:59), 95 zł w dniach 3–4 grudnia – płatne przy zapisie w ChessManager</span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Pula nagród</span>
-                                <span class="mt-0.5 block font-medium">10 000 zł (osobno dziewczęta i chłopcy), statuetki i medale</span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200 space-y-1.5">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Zapisy i kontakt grupowy</span>
-                                <span class="block">Zapisy (ChessManager): linki w komentarzu.</span>
-                                <span class="block">Zgłoszenia grupowe: <a href="mailto:bkrakowski@ksgambit.pl" class="font-semibold text-forest-900 underline decoration-gold-500 hover:text-gold-600">bkrakowski@ksgambit.pl</a></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-6 mt-6 border-t border-ivory-200 flex items-center justify-between gap-4">
-                        <button type="button" data-target="details-rapid" aria-expanded="false" class="toggle-details-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-                            <span class="btn-label">Rozwiń pełne szczegóły</span>
-                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </button>
-                        <a href="#galeria" class="text-xs font-bold text-forest-800 hover:text-gold-600 underline decoration-gold-500/50">
-                            Zobacz plakat w galerii
-                        </a>
-                    </div>
-                </article>
-
-                <!-- TURNIEJ 2: 6 GRUDNIA 2026 r. - WARSZAWA (SZACHY BŁYSKAWICZNE) -->
-                <article class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border-2 border-gold-500/40 shadow-elegant flex flex-col justify-between">
-                    <div class="space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-ivory-200">
-                            <span class="px-3.5 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-bold uppercase tracking-wider">
-                                Turniej 2 • Szachy Błyskawiczne (Blitz)
-                            </span>
-                            <span class="text-sm font-bold text-forest-900">
-                                Niedziela, 6 grudnia 2026 r.
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-2xl font-bold text-forest-900 leading-snug">
-                            2. Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych – niedziela 6 grudnia 2026 r.
-                        </h3>
-
-                        <div class="space-y-3 text-sm text-forest-900">
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Miejsce</span>
-                                <span class="mt-0.5 block font-medium">Szkoła Podstawowa nr 133, ul. Fontany 3, Warszawa (sala gimnastyczna i mała aula)</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                    <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Organizator</span>
-                                    <span class="mt-0.5 block font-semibold">KSz ZUGZWANG Warszawa</span>
-                                </div>
-                                <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                    <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Limit miejsc</span>
-                                    <span class="mt-0.5 block font-semibold">180 zawodników</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Rozwijane pełne szczegóły turnieju 2 -->
-                        <div id="details-blitz" class="hidden space-y-3 text-sm text-forest-900 pt-1">
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Grupy, rundy, tempo i ocena</span>
-                                <span class="mt-0.5 block">Grupy: do 9, 11, 13, 15 i 18 lat; 11 rund, tempo 5 min + 3 s, ocena rankingowa FIDE (blitz)</span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Harmonogram</span>
-                                <span class="mt-0.5 block">Biuro zawodów 8:30–9:30, I runda 10:00</span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200 space-y-1">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Wpisowe i konto (Edukacja KKJ)</span>
-                                <span class="block">80 zł – przelew zaksięgowany do 4 grudnia; 100 zł – gotówką w dniu zawodów, w miarę wolnych miejsc</span>
-                                <span class="block font-mono text-xs sm:text-sm font-bold text-forest-900 pt-1">69 1240 5950 1111 0011 3971 8763</span>
-                                <span class="block text-xs text-forest-800">Tytułem: <strong class="font-semibold">Wpisowe MMJB IMIĘ NAZWISKO GRUPA</strong></span>
-                            </div>
-
-                            <div class="p-3.5 rounded-2xl bg-white border border-ivory-200 space-y-1.5">
-                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-600">Zapisy i kontakt</span>
-                                <span class="block">Zapisy (ChessManager): linki w komentarzu.</span>
-                                <span class="block">Kontakt: <a href="mailto:edukacja.kj@gmail.com" class="font-semibold text-forest-900 underline decoration-gold-500 hover:text-gold-600">edukacja.kj@gmail.com</a> (sprawy organizacyjne, faktury); sędzia główny FA January Jedynak – <a href="mailto:january.jedynak@gmail.com" class="font-semibold text-forest-900 underline decoration-gold-500 hover:text-gold-600">january.jedynak@gmail.com</a></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-6 mt-6 border-t border-ivory-200 flex items-center justify-between gap-4">
-                        <button type="button" data-target="details-blitz" aria-expanded="false" class="toggle-details-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-                            <span class="btn-label">Rozwiń pełne szczegóły</span>
-                            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </button>
-                        <a href="#galeria" class="text-xs font-bold text-forest-800 hover:text-gold-600 underline decoration-gold-500/50">
-                            Zobacz plakat w galerii
-                        </a>
-                    </div>
-                </article>
-
-            </div>
+        <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center font-serif text-2xl font-bold mb-5">♖</div>
+          <h3 class="font-bold text-xl text-forest-950">Wspólnota i mentorzy</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mt-2.5">
+            Analizujemy rozegrane partie, uczymy pracy z zegarem szachowym i wspieramy każdego zawodnika w drodze po kolejne kategorie okręgowe i centralne.
+          </p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 5. SEKCJA GALERIA ==================== -->
-    <section id="galeria" class="py-20 lg:py-24 bg-ivory-100 border-b border-ivory-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] mb-3">
-                        <span class="w-6 h-[2px] bg-gold-500"></span>
-                        <span>Galeria</span>
-                    </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
-                        Plakaty turniejowe i zdjęcia klubowe
-                    </h2>
-                    <p class="text-forest-800/85 mt-3 text-base sm:text-lg max-w-2xl">
-                        Miejsce na plakaty nadchodzących mistrzostw, relacje z treningów w Markach oraz pamiątkowe zdjęcia z turniejów szachowych.
-                    </p>
-                </div>
-
-                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-ivory-300 text-xs text-forest-800 shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                    <span>Podmień pliki graficzne w oznaczonych miejscach</span>
-                </div>
-            </div>
-
-            <!-- Siatka galerii: 4 karty z wyraźnymi komentarzami gdzie wstawić pliki zdjęć -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <!-- Karta galerii 1: Plakat Szachy Szybkie (5.12.2026) -->
-                <!-- MIEJSCE NA ZDJĘCIE 1: Umieść plik "plakat-rapid-2026.jpg" obok index.html i odkomentuj tag <img> poniżej -->
-                <figure class="bg-white rounded-3xl overflow-hidden border border-ivory-300 shadow-elegant flex flex-col justify-between">
-                    <div class="aspect-[3/4] w-full bg-forest-900 text-ivory-100 p-5 flex flex-col justify-between relative chess-dark-pattern">
-                        <!-- <img src="plakat-rapid-2026.jpg" alt="Plakat Mistrzostw Mazowsza Juniorów w Szachach Szybkich 5 grudnia 2026" class="w-full h-full object-cover"> -->
-                        <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase tracking-wider relative z-10">
-                            <span>Plakat • Rapid</span>
-                            <span>05.12.2026</span>
-                        </div>
-                        <div class="text-center space-y-2 relative z-10 my-auto">
-                            <p class="font-serif text-xl font-bold text-white leading-snug">
-                                Mistrzostwa Mazowsza Juniorów
-                            </p>
-                            <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">
-                                Szachy szybkie • 10'+5"
-                            </p>
-                            <p class="text-xs text-ivory-200/85">
-                                ARCHE Pałac i Folwark Łochów
-                            </p>
-                        </div>
-                        <div class="text-[11px] text-ivory-200/70 text-center border-t border-forest-700 pt-2.5 relative z-10">
-                            Plik: <code class="text-gold-400">plakat-rapid-2026.jpg</code>
-                        </div>
-                    </div>
-                    <figcaption class="p-4 text-xs sm:text-sm font-semibold text-forest-900">
-                        Plakat: Szachy Szybkie (Łochów, 5.12.2026 r.)
-                    </figcaption>
-                </figure>
-
-                <!-- Karta galerii 2: Plakat Szachy Błyskawiczne (6.12.2026) -->
-                <!-- MIEJSCE NA ZDJĘCIE 2: Umieść plik "plakat-blitz-2026.jpg" obok index.html i odkomentuj tag <img> poniżej -->
-                <figure class="bg-white rounded-3xl overflow-hidden border border-ivory-300 shadow-elegant flex flex-col justify-between">
-                    <div class="aspect-[3/4] w-full bg-forest-900 text-ivory-100 p-5 flex flex-col justify-between relative chess-dark-pattern">
-                        <!-- <img src="plakat-blitz-2026.jpg" alt="Plakat Mistrzostw Mazowsza Juniorów w Szachach Błyskawicznych 6 grudnia 2026" class="w-full h-full object-cover"> -->
-                        <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase tracking-wider relative z-10">
-                            <span>Plakat • Blitz</span>
-                            <span>06.12.2026</span>
-                        </div>
-                        <div class="text-center space-y-2 relative z-10 my-auto">
-                            <p class="font-serif text-xl font-bold text-white leading-snug">
-                                Mistrzostwa Mazowsza Juniorów
-                            </p>
-                            <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">
-                                Szachy błyskawiczne • 5'+3"
-                            </p>
-                            <p class="text-xs text-ivory-200/85">
-                                SP nr 133, ul. Fontany 3, Warszawa
-                            </p>
-                        </div>
-                        <div class="text-[11px] text-ivory-200/70 text-center border-t border-forest-700 pt-2.5 relative z-10">
-                            Plik: <code class="text-gold-400">plakat-blitz-2026.jpg</code>
-                        </div>
-                    </div>
-                    <figcaption class="p-4 text-xs sm:text-sm font-semibold text-forest-900">
-                        Plakat: Szachy Błyskawiczne (Warszawa, 6.12.2026 r.)
-                    </figcaption>
-                </figure>
-
-                <!-- Karta galerii 3: Zdjęcie z treningu w Markach -->
-                <!-- MIEJSCE NA ZDJĘCIE 3: Umieść plik "trening-marki.jpg" obok index.html i odkomentuj tag <img> poniżej -->
-                <figure class="bg-white rounded-3xl overflow-hidden border border-ivory-300 shadow-elegant flex flex-col justify-between">
-                    <div class="aspect-[3/4] w-full bg-forest-800 text-ivory-100 p-5 flex flex-col justify-between relative chess-dark-pattern">
-                        <!-- <img src="trening-marki.jpg" alt="Trening szachowy w siedzibie klubu przy ul. Lipowej 2E w Markach" class="w-full h-full object-cover"> -->
-                        <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase tracking-wider relative z-10">
-                            <span>Treningi</span>
-                            <span>Marki</span>
-                        </div>
-                        <div class="text-center space-y-2 relative z-10 my-auto">
-                            <div class="text-4xl" aria-hidden="true">♟</div>
-                            <p class="font-serif text-lg font-bold text-white">
-                                Zajęcia przy szachownicach
-                            </p>
-                            <p class="text-xs text-ivory-200/85">
-                                ul. Lipowa 2E, 05-270 Marki
-                            </p>
-                        </div>
-                        <div class="text-[11px] text-ivory-200/70 text-center border-t border-forest-700 pt-2.5 relative z-10">
-                            Plik: <code class="text-gold-400">trening-marki.jpg</code>
-                        </div>
-                    </div>
-                    <figcaption class="p-4 text-xs sm:text-sm font-semibold text-forest-900">
-                        Zajęcia klubowe — ul. Lipowa 2E, Marki
-                    </figcaption>
-                </figure>
-
-                <!-- Karta galerii 4: Zdjęcie turniejowe / ligowe -->
-                <!-- MIEJSCE NA ZDJĘCIE 4: Umieść plik "turniej-klubowy.jpg" obok index.html i odkomentuj tag <img> poniżej -->
-                <figure class="bg-white rounded-3xl overflow-hidden border border-ivory-300 shadow-elegant flex flex-col justify-between">
-                    <div class="aspect-[3/4] w-full bg-forest-800 text-ivory-100 p-5 flex flex-col justify-between relative chess-dark-pattern">
-                        <!-- <img src="turniej-klubowy.jpg" alt="Zawodnicy UKS TSz Zieloni Zielonka podczas turnieju szachowego" class="w-full h-full object-cover"> -->
-                        <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase tracking-wider relative z-10">
-                            <span>Turnieje</span>
-                            <span>PZSzach</span>
-                        </div>
-                        <div class="text-center space-y-2 relative z-10 my-auto">
-                            <div class="text-4xl" aria-hidden="true">🏆</div>
-                            <p class="font-serif text-lg font-bold text-white">
-                                Sportowa rywalizacja
-                            </p>
-                            <p class="text-xs text-ivory-200/85">
-                                Kategorie szachowe i rozgrywki ligowe
-                            </p>
-                        </div>
-                        <div class="text-[11px] text-ivory-200/70 text-center border-t border-forest-700 pt-2.5 relative z-10">
-                            Plik: <code class="text-gold-400">turniej-klubowy.jpg</code>
-                        </div>
-                    </div>
-                    <figcaption class="p-4 text-xs sm:text-sm font-semibold text-forest-900">
-                        Turnieje i rozgrywki drużynowe
-                    </figcaption>
-                </figure>
-
-            </div>
+  <!-- WIADOMOŚCI / AKTUALNOŚCI Z PLAKATAMI -->
+  <section id="wiadomosci" class="py-20 sm:py-24 bg-cream-100 border-y border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Aktualności turniejowe</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 mt-2">
+            Wiadomości i komunikaty
+          </h2>
         </div>
-    </section>
+        <p class="text-sm text-stone-600 max-w-md">
+          Kliknij plakat, aby otworzyć pełny podgląd komunikatu, lub rozwiń szczegóły turniejowe.
+        </p>
+      </div>
 
-    <!-- ==================== 6. SEKCJA GRAFIK ZAJĘĆ (3 GRUPY STACJONARNE) ==================== -->
-    <section id="grafik" class="py-20 lg:py-28 bg-ivory-200/70 chess-bg-pattern border-b border-ivory-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] mb-3">
-                    <span class="w-6 h-[2px] bg-gold-500"></span>
-                    <span>Grafik zajęć</span>
-                    <span class="w-6 h-[2px] bg-gold-500"></span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
-                    Trzy grupy treningowe stacjonarne
-                </h2>
-                <p class="text-forest-800/85 mt-4 text-base sm:text-lg">
-                    Wszystkie lekcje odbywają się stacjonarnie przy ul. Lipowej 2E w Markach (brak zajęć online). Wybierz grupę i kliknij <strong>Zapisz na ten termin</strong>, aby automatycznie ustawić ją w formularzu.
-                </p>
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Wydarzenie 1: Łochów -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col">
+          <div class="relative bg-forest-950 aspect-[16/10] overflow-hidden group cursor-pointer" onclick="openPosterModal('Plakat1.jpg', 'Mistrzostwa Mazowsza Juniorów w Szachach Szybkich — Łochów (5 grudnia 2026)')">
+            <img
+              src="Plakat1.jpg"
+              alt="Plakat: Mistrzostwa Mazowsza Juniorów w Szachach Szybkich — Łochów"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full chess-pattern flex-col items-center justify-center p-6 text-center text-white">
+              <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">Plakat1.jpg</span>
+              <p class="font-serif text-2xl font-bold">Mistrzostwa Mazowsza Juniorów</p>
+              <p class="text-sm text-stone-300 mt-1">Szachy Szybkie • Łochów • 5 grudnia 2026</p>
             </div>
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-forest-950/85 text-white text-xs font-semibold backdrop-blur-sm">
+              Powiększ plakat 🔍
+            </span>
+          </div>
 
-            <!-- Filtry grup -->
-            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10" id="schedule-filters">
-                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-forest-900 text-gold-400 shadow-md cursor-pointer">
-                    Wszystkie grupy (3)
-                </button>
-                <button type="button" data-filter="dzieci" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-forest-900 border border-ivory-300 hover:border-gold-500 cursor-pointer">
-                    Dzieci / Początkujący
-                </button>
-                <button type="button" data-filter="sredniozaawansowani" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-forest-900 border border-ivory-300 hover:border-gold-500 cursor-pointer">
-                    Średnio zaawansowani
-                </button>
-                <button type="button" data-filter="zaawansowana" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-forest-900 border border-ivory-300 hover:border-gold-500 cursor-pointer">
-                    Zaawansowana grupa
-                </button>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest-700 mb-3">
+                <span class="px-3 py-1 rounded-full bg-forest-800/10">5 grudnia 2026</span>
+                <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600">Szachy Szybkie P'10+5</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-forest-950">
+                Mistrzostwa Mazowsza Juniorów w Szachach Szybkich — Łochów
+              </h3>
+              <p class="text-stone-600 text-sm leading-relaxed mt-3">
+                Turniej wojewódzki w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów) rozgrywany na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.
+              </p>
+
+              <details class="mt-4 group bg-cream-50 rounded-2xl p-4 border border-stone-200/80">
+                <summary class="cursor-pointer font-semibold text-sm text-forest-900 flex items-center justify-between">
+                  <span>Szczegóły organizacyjne i zgłoszenia</span>
+                  <span class="text-gold-600 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <ul class="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 space-y-1.5">
+                  <li><strong>Miejsce:</strong> Pałac i Folwark Łochów, ul. Marii Konopnickiej 10</li>
+                  <li><strong>System:</strong> 9 rund, tempo 10 minut + 5 sekund na ruch</li>
+                  <li><strong>Grupy:</strong> C8, D8, C10, D10, C12, D12, C14, D14, C16, D16, C18, D18</li>
+                  <li><strong>Zgłoszenia klubowe:</strong> przez trenera lub mailowo na <em>uks.tsz.zielonizielonka@gmail.com</em></li>
+                </ul>
+              </details>
             </div>
+          </div>
+        </article>
 
-            <!-- Siatka dokładnie 3 grup stacjonarnych -->
-            <div id="schedule-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                <!-- Grupa 1: Dzieci / Początkujący – Poniedziałek 16:00–18:00 -->
-                <div class="schedule-card bg-white rounded-3xl p-6 sm:p-7 border border-ivory-300 shadow-elegant flex flex-col justify-between transition-all hover:border-gold-500/60" data-category="dzieci">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ivory-200">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-forest-900 text-gold-400 font-bold text-sm">
-                                Poniedziałek
-                            </span>
-                            <span class="font-bold text-forest-900 text-base sm:text-lg">
-                                16:00 – 18:00
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">
-                            Dzieci / Początkujący
-                        </h3>
-                        <p class="text-sm text-forest-800/80 leading-relaxed mb-4">
-                            Zajęcia stacjonarne dla dzieci oraz osób zaczynających przygodę z szachami: zasady gry, ruchy bierek, podstawowe maty i pierwsze partie.
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-ivory-200 flex flex-col gap-3">
-                        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-forest-700 hover:text-gold-600 transition-colors">
-                            <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-                            <span class="underline decoration-gold-500/40">Stacjonarnie • ul. Lipowa 2E, Marki</span>
-                        </a>
-                        <button type="button" onclick="selectScheduleGroup('Dzieci / Początkujący – Poniedziałek 16:00–18:00')" class="w-full inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
-                            <span>Zapisz na ten termin</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Grupa 2: Średnio zaawansowani – Wtorek 16:15–18:15 -->
-                <div class="schedule-card bg-white rounded-3xl p-6 sm:p-7 border border-ivory-300 shadow-elegant flex flex-col justify-between transition-all hover:border-gold-500/60" data-category="sredniozaawansowani">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ivory-200">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-forest-900 text-gold-400 font-bold text-sm">
-                                Wtorek
-                            </span>
-                            <span class="font-bold text-forest-900 text-base sm:text-lg">
-                                16:15 – 18:15
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">
-                            Średnio zaawansowani
-                        </h3>
-                        <p class="text-sm text-forest-800/80 leading-relaxed mb-4">
-                            Zajęcia stacjonarne rozwijające taktykę, znajomość otwarć, planowanie w grze środkowej i końcówki z przygotowaniem do turniejów klasyfikacyjnych.
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-ivory-200 flex flex-col gap-3">
-                        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-forest-700 hover:text-gold-600 transition-colors">
-                            <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-                            <span class="underline decoration-gold-500/40">Stacjonarnie • ul. Lipowa 2E, Marki</span>
-                        </a>
-                        <button type="button" onclick="selectScheduleGroup('Średnio zaawansowani – Wtorek 16:15–18:15')" class="w-full inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
-                            <span>Zapisz na ten termin</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Grupa 3: Zaawansowana grupa – Czwartek 17:30–20:30 -->
-                <div class="schedule-card bg-white rounded-3xl p-6 sm:p-7 border border-ivory-300 shadow-elegant flex flex-col justify-between transition-all hover:border-gold-500/60" data-category="zaawansowana">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ivory-200">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-forest-900 text-gold-400 font-bold text-sm">
-                                Czwartek
-                            </span>
-                            <span class="font-bold text-forest-900 text-base sm:text-lg">
-                                17:30 – 20:30
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-xl font-bold text-forest-900 mb-2">
-                            Zaawansowana grupa
-                        </h3>
-                        <p class="text-sm text-forest-800/80 leading-relaxed mb-4">
-                            Rozszerzony trening stacjonarny dla zawodników turniejowych i ligowych: analiza wariantów, strategia, końcówki oraz przygotowanie do startów.
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-ivory-200 flex flex-col gap-3">
-                        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-forest-700 hover:text-gold-600 transition-colors">
-                            <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-                            <span class="underline decoration-gold-500/40">Stacjonarnie • ul. Lipowa 2E, Marki</span>
-                        </a>
-                        <button type="button" onclick="selectScheduleGroup('Zaawansowana grupa – Czwartek 17:30–20:30')" class="w-full inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
-                            <span>Zapisz na ten termin</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                    </div>
-                </div>
-
+        <!-- Wydarzenie 2: Warszawa -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col">
+          <div class="relative bg-forest-950 aspect-[16/10] overflow-hidden group cursor-pointer" onclick="openPosterModal('Plakat2.jpg', 'Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa (13 grudnia 2026)')">
+            <img
+              src="Plakat2.jpg"
+              alt="Plakat: Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full chess-pattern flex-col items-center justify-center p-6 text-center text-white">
+              <span class="px-3 py-1 rounded-full bg-emeraldClub/20 text-emeraldClub text-xs font-bold uppercase tracking-wider mb-3">Plakat2.jpg</span>
+              <p class="font-serif text-2xl font-bold">Mistrzostwa Mazowsza Juniorów</p>
+              <p class="text-sm text-stone-300 mt-1">Szachy Błyskawiczne • Warszawa • 13 grudnia 2026</p>
             </div>
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-forest-950/85 text-white text-xs font-semibold backdrop-blur-sm">
+              Powiększ plakat 🔍
+            </span>
+          </div>
+
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest-700 mb-3">
+                <span class="px-3 py-1 rounded-full bg-forest-800/10">13 grudnia 2026</span>
+                <span class="px-3 py-1 rounded-full bg-emeraldClub/15 text-forest-800">Szachy Błyskawiczne P'3+2</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-forest-950">
+                Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa
+              </h3>
+              <p class="text-stone-600 text-sm leading-relaxed mt-3">
+                Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (ul. Świderska 93, Białołęka) na dystansie 11 rund dla juniorów zrzeszonych w klubach mazowieckich.
+              </p>
+
+              <details class="mt-4 group bg-cream-50 rounded-2xl p-4 border border-stone-200/80">
+                <summary class="cursor-pointer font-semibold text-sm text-forest-900 flex items-center justify-between">
+                  <span>Szczegóły organizacyjne i zgłoszenia</span>
+                  <span class="text-gold-600 group-open:rotate-180 transition">▼</span>
+                </summary>
+                <ul class="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 space-y-1.5">
+                  <li><strong>Miejsce:</strong> Szkoła Podstawowa nr 406, ul. Świderska 93, Warszawa</li>
+                  <li><strong>System:</strong> 11 rund, tempo 3 minuty + 2 sekundy na posunięcie</li>
+                  <li><strong>Grupy wiekowe:</strong> od C/D-8 do C/D-18 z oceną rankingową FIDE Blitz</li>
+                  <li><strong>Zgłoszenia klubowe:</strong> koordynowane przez UKS TSz Zieloni Zielonka</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAFIK ZAJĘĆ -->
+  <section id="grafik" class="py-20 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Harmonogram tygodniowy</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 mt-2">
+            Grafik zajęć w Markach
+          </h2>
         </div>
-    </section>
+        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-forest-800 hover:text-gold-600 transition">
+          📍 Siedziba: ul. Lipowa 2E, Marki →
+        </a>
+      </div>
 
-    <!-- ==================== 7. SEKCJA OFERTA SZKOLENIOWA ==================== -->
-    <section id="oferta" class="py-20 lg:py-28 bg-ivory-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] mb-3">
-                    <span class="w-6 h-[2px] bg-gold-500"></span>
-                    <span>Oferta szkoleniowa</span>
-                    <span class="w-6 h-[2px] bg-gold-500"></span>
-                </div>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
-                    Program szkolenia dopasowany do poziomu
-                </h2>
-                <p class="text-forest-800/85 mt-4 text-base sm:text-lg">
-                    Każda z trzech grup realizuje czytelny program rozwojowy na zajęciach stacjonarnych przy ul. Lipowej 2E w Markach.
-                </p>
+      <div class="grid lg:grid-cols-3 gap-7">
+        <!-- Grupa 1 -->
+        <div class="bg-white rounded-3xl p-8 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-emeraldClub/15 text-forest-800 text-xs font-bold uppercase tracking-wider">Poniedziałek</span>
+              <span class="font-mono text-sm font-bold text-forest-900 bg-cream-100 px-3 py-1 rounded-lg">16:00 – 18:00</span>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                <!-- Oferta 1 -->
-                <div class="bg-white rounded-3xl p-8 border border-ivory-300 shadow-elegant flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center font-serif font-bold text-xl mb-6">
-                            I
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-forest-900 mb-3">
-                            Dzieci / Początkujący
-                        </h3>
-                        <p class="text-forest-800/80 text-sm leading-relaxed mb-6">
-                            Bezpieczny start w świecie szachów. Uczymy reguł gry, poszanowania czasu i przeciwnika oraz podstawowych motywów taktycznych.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-forest-900 font-medium mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Poniedziałek, 16:00–18:00</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Podstawy gry, matowanie i proste kombinacje</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Pierwsze partie szkoleniowe</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <button type="button" onclick="selectScheduleGroup('Dzieci / Początkujący – Poniedziałek 16:00–18:00')" class="block w-full text-center py-3.5 px-5 rounded-xl bg-ivory-200 hover:bg-forest-900 text-forest-900 hover:text-gold-400 font-bold text-sm transition-colors cursor-pointer">
-                        Zapisz na ten termin
-                    </button>
-                </div>
-
-                <!-- Oferta 2 -->
-                <div class="bg-forest-900 text-ivory-100 rounded-3xl p-8 border-2 border-gold-500 shadow-2xl flex flex-col justify-between relative group hover:-translate-y-1 transition-all duration-300">
-                    <div class="absolute -top-3.5 right-6 bg-gold-500 text-forest-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
-                        Kategorie i turnieje
-                    </div>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-gold-500 text-forest-950 flex items-center justify-center font-serif font-bold text-xl mb-6">
-                            II
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-white mb-3">
-                            Średnio zaawansowani
-                        </h3>
-                        <p class="text-ivory-200/85 text-sm leading-relaxed mb-6">
-                            Systematyczne podnoszenie siły gry, praca nad taktyką, debiutami i końcówkami oraz przygotowanie do turniejów na kategorie szachowe.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-ivory-100 font-medium mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/25 text-gold-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Wtorek, 16:15–18:15</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/25 text-gold-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Taktyka, debiuty i gra pozycyjna</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/25 text-gold-400 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Zapisywanie partii i analiza błędów</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <button type="button" onclick="selectScheduleGroup('Średnio zaawansowani – Wtorek 16:15–18:15')" class="block w-full text-center py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm shadow-gold transition-colors cursor-pointer">
-                        Zapisz na ten termin
-                    </button>
-                </div>
-
-                <!-- Oferta 3 -->
-                <div class="bg-white rounded-3xl p-8 border border-ivory-300 shadow-elegant flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center font-serif font-bold text-xl mb-6">
-                            III
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-forest-900 mb-3">
-                            Zaawansowana grupa
-                        </h3>
-                        <p class="text-forest-800/80 text-sm leading-relaxed mb-6">
-                            Intensywny trening dla graczy turniejowych i ligowych. Głębsza analiza wariantów, repertuar debiutowy, końcówki i trening mentalny.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-forest-900 font-medium mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Czwartek, 17:30–20:30</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Analiza partii i przygotowanie turniejowe</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-600 flex items-center justify-center text-xs font-bold">✓</span>
-                                <span>Zaawansowane końcówki i strategia</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <button type="button" onclick="selectScheduleGroup('Zaawansowana grupa – Czwartek 17:30–20:30')" class="block w-full text-center py-3.5 px-5 rounded-xl bg-ivory-200 hover:bg-forest-900 text-forest-900 hover:text-gold-400 font-bold text-sm transition-colors cursor-pointer">
-                        Zapisz na ten termin
-                    </button>
-                </div>
-
-            </div>
+            <h3 class="font-serif text-2xl font-bold text-forest-950">Grupa dziecięca i początkująca</h3>
+            <p class="text-stone-600 text-sm leading-relaxed mt-3">
+              Idealny start dla dzieci i osób rozpoczynających przygodę z szachami. Nauka zasad, podstawowych matów, prostych kombinacji i zasad fair play.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t border-stone-100">
+            <button type="button" onclick="selectGroupAndScroll('Poniedziałek 16:00–18:00 (Grupa dziecięca / początkująca)')" class="w-full py-3.5 px-5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition">
+              Zapisz na ten termin →
+            </button>
+          </div>
         </div>
-    </section>
 
-    <!-- ==================== 8. SEKCJA ZAGADKA DNIA (KWADRATOWA SZACHOWNICA 8x8) ==================== -->
-    <section id="zagadka" class="py-20 lg:py-24 bg-forest-900 chess-dark-pattern text-ivory-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-forest-800/80 backdrop-blur-md border border-gold-500/30 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-                    <!-- Opis i sterowanie zagadką -->
-                    <div class="lg:col-span-5 space-y-5 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider">
-                            <span>Zagadka dnia</span>
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
-                            Mat w <span class="text-gold-400">1 ruchu</span>
-                        </h2>
-                        <p class="text-ivory-200/90 text-sm sm:text-base leading-relaxed">
-                            Białe są na posunięciu i dają mata w 1 ruchu. Kliknij białą figurę, a następnie wskaż pole docelowe na kwadratowej szachownicy 8×8.
-                        </p>
-
-                        <div id="puzzle-status" class="p-4 rounded-2xl bg-forest-950/70 border border-forest-700 text-sm font-medium text-ivory-100">
-                            Posunięcie: <span class="text-gold-400 font-bold">Białe zaczynają i dają mata!</span>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                            <button type="button" id="puzzle-reset-btn" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm transition-colors cursor-pointer">
-                                Resetuj pozycję
-                            </button>
-                            <button type="button" id="puzzle-next-btn" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition-colors cursor-pointer">
-                                Kolejna zagadka
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Rygorystycznie kwadratowa szachownica 8x8 -->
-                    <div class="lg:col-span-7 flex items-center justify-center">
-                        <div class="board-frame p-3 sm:p-4 bg-forest-950 rounded-2xl border-2 border-gold-500/40 shadow-2xl">
-                            <div class="grid grid-cols-8 text-center text-[11px] font-bold text-gold-400/80 pb-1.5 select-none">
-                                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
-                            </div>
-
-                            <div id="chessboard" class="chessboard-grid rounded-lg overflow-hidden border border-gold-500/30 select-none" role="grid" aria-label="Szachownica 8 na 8 z zagadką taktyczną">
-                                <!-- 64 równe pola generowane w JS -->
-                            </div>
-
-                            <div class="grid grid-cols-8 text-center text-[11px] font-bold text-gold-400/80 pt-1.5 select-none">
-                                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+        <!-- Grupa 2 -->
+        <div class="bg-white rounded-3xl p-8 border-2 border-gold-500/60 shadow-md flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-gold-500 text-forest-950 text-[11px] font-bold uppercase tracking-wider">
+            Rozwój turniejowy
+          </span>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-gold-500/20 text-forest-900 text-xs font-bold uppercase tracking-wider">Wtorek</span>
+              <span class="font-mono text-sm font-bold text-forest-900 bg-cream-100 px-3 py-1 rounded-lg">16:15 – 18:15</span>
             </div>
+            <h3 class="font-serif text-2xl font-bold text-forest-950">Grupa średniozaawansowana</h3>
+            <p class="text-stone-600 text-sm leading-relaxed mt-3">
+              Dla zawodników znających podstawy gry i chcących zdobywać pierwsze oraz kolejne kategorie szachowe (V, IV, III). Taktyka, debiuty i partie szkoleniowe.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t border-stone-100">
+            <button type="button" onclick="selectGroupAndScroll('Wtorek 16:15–18:15 (Grupa średniozaawansowana)')" class="w-full py-3.5 px-5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition">
+              Zapisz na ten termin →
+            </button>
+          </div>
         </div>
-    </section>
 
-    <!-- ==================== 9. SEKCJA KONTAKT I FORMULARZ ZGŁOSZENIOWY ==================== -->
-    <section id="kontakt" class="py-20 lg:py-28 bg-ivory-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-                <!-- Lewa kolumna: Dane kontaktowe -->
-                <div class="lg:col-span-5 space-y-8">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] mb-3">
-                            <span class="w-6 h-[2px] bg-gold-500"></span>
-                            <span>Kontakt</span>
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900">
-                            UKS TSz Zieloni Zielonka
-                        </h2>
-                        <p class="text-forest-800/85 mt-3 text-base leading-relaxed">
-                            Skontaktuj się z klubem w sprawie zapisów na zajęcia, doboru grupy lub pytań organizacyjnych.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4">
-                        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="block bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500 transition-colors group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Adres siedziby (Google Maps)</p>
-                                    <p class="font-bold text-forest-900 text-base mt-0.5 group-hover:text-gold-600 transition-colors">ul. Lipowa 2E, 05-270 Marki</p>
-                                </div>
-                            </div>
-                        </a>
-
-                        <a href="tel:+48501353085" class="block bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500 transition-colors group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Telefon</p>
-                                    <p class="font-bold text-forest-900 text-lg mt-0.5 group-hover:text-gold-600 transition-colors">+48 501 353 085</p>
-                                </div>
-                            </div>
-                        </a>
-
-                        <a href="mailto:uks.tsz.zielonizielonka@gmail.com" class="block bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm hover:border-gold-500 transition-colors group">
-                            <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="text-xs font-bold uppercase tracking-wider text-gold-600">E-mail</p>
-                                    <p class="font-bold text-forest-900 text-base sm:text-lg mt-0.5 group-hover:text-gold-600 transition-colors break-all">
-                                        uks.tsz.zielonizielonka@gmail.com
-                                    </p>
-                                </div>
-                            </div>
-                        </a>
-
-                        <div class="bg-white p-5 rounded-2xl border border-ivory-300 shadow-sm flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-gold-600">Domena</p>
-                                <a href="https://szachymarki.pl" target="_blank" rel="noopener noreferrer" class="font-bold text-forest-900 hover:text-gold-600 underline decoration-gold-500/50 text-base block mt-0.5">
-                                    szachymarki.pl
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Prawa kolumna: Formularz zgłoszeniowy -->
-                <div id="zapisy" class="lg:col-span-7 scroll-mt-24">
-                    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-ivory-300 shadow-elegant">
-                        <div class="border-b border-ivory-200 pb-5 mb-6">
-                            <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Formularz zgłoszeniowy</span>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
-                                Zgłoszenie na zajęcia szachowe
-                            </h3>
-                            <p class="text-sm text-forest-700 mt-1">
-                                Wypełnij formularz — przygotujemy wiadomość na adres <strong class="text-forest-900">uks.tsz.zielonizielonka@gmail.com</strong>.
-                            </p>
-                        </div>
-
-                        <form id="registration-form" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="participant-name" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                        Imię i nazwisko uczestnika *
-                                    </label>
-                                    <input type="text" id="participant-name" required placeholder="np. Jan Kowalski" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
-                                </div>
-
-                                <div>
-                                    <label for="participant-age" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                        Wiek oraz obecny poziom *
-                                    </label>
-                                    <input type="text" id="participant-age" required placeholder="np. 9 lat, początkujący / IV kat." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="selected-group" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                    Wybrana grupa stacjonarna *
-                                </label>
-                                <select id="selected-group" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm font-medium focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
-                                    <option value="Dzieci / Początkujący – Poniedziałek 16:00–18:00">Dzieci / Początkujący – Poniedziałek 16:00–18:00</option>
-                                    <option value="Średnio zaawansowani – Wtorek 16:15–18:15">Średnio zaawansowani – Wtorek 16:15–18:15</option>
-                                    <option value="Zaawansowana grupa – Czwartek 17:30–20:30">Zaawansowana grupa – Czwartek 17:30–20:30</option>
-                                </select>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="contact-phone" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                        Telefon kontaktowy *
-                                    </label>
-                                    <input type="tel" id="contact-phone" required placeholder="np. +48 501 353 085" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
-                                </div>
-
-                                <div>
-                                    <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                        Twój adres e-mail
-                                    </label>
-                                    <input type="email" id="contact-email" placeholder="np. kontakt@domena.pl" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="additional-message" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
-                                    Wiadomość / uwagi
-                                </label>
-                                <textarea id="additional-message" rows="3" placeholder="Np. kategoria szachowa, pytania o zajęcia w Markach lub o turnieje..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold py-4 px-6 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base cursor-pointer">
-                                <span>Wyślij zgłoszenie na uks.tsz.zielonizielonka@gmail.com</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </button>
-                        </form>
-
-                        <!-- Komunikat potwierdzenia i bezpośredni odnośnik mailto -->
-                        <div id="form-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                            <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold">
-                                    ✓
-                                </div>
-                                <div>
-                                    <h4 class="font-serif font-bold text-lg text-emerald-950">Wiadomość zgłoszeniowa przygotowana</h4>
-                                    <p id="confirmation-details" class="text-sm text-emerald-900 mt-1 leading-relaxed"></p>
-                                    <div class="mt-4 flex flex-wrap items-center gap-4">
-                                        <a id="mailto-direct-link" href="mailto:uks.tsz.zielonizielonka@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors">
-                                            <span>Otwórz w programie pocztowym (uks.tsz.zielonizielonka@gmail.com)</span>
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                                        </a>
-                                        <button type="button" id="reset-form-btn" class="text-xs font-bold uppercase tracking-wider text-emerald-800 underline hover:text-emerald-950 cursor-pointer">
-                                            Nowe zgłoszenie
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
+        <!-- Grupa 3 -->
+        <div class="bg-white rounded-3xl p-8 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-bold uppercase tracking-wider">Czwartek</span>
+              <span class="font-mono text-sm font-bold text-forest-900 bg-cream-100 px-3 py-1 rounded-lg">17:30 – 20:30</span>
             </div>
+            <h3 class="font-serif text-2xl font-bold text-forest-950">Grupa zaawansowana</h3>
+            <p class="text-stone-600 text-sm leading-relaxed mt-3">
+              Zaawansowana strategia, głębokie warianty debiutowe, technika gry końcowej oraz przygotowanie do startów w Mistrzostwach Mazowsza i lidze.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t border-stone-100">
+            <button type="button" onclick="selectGroupAndScroll('Czwartek 17:30–20:30 (Grupa zaawansowana)')" class="w-full py-3.5 px-5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition">
+              Zapisz na ten termin →
+            </button>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 10. POJEDYNCZA, CZYSTA STOPKA ==================== -->
-    <footer class="bg-forest-950 text-ivory-200 border-t border-forest-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-forest-800">
+  <!-- OFERTA SZKOLENIOWA -->
+  <section id="oferta" class="py-20 sm:py-24 bg-forest-950 chess-pattern text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Oferta klubu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">
+          Kompleksowe szkolenie szachowe
+        </h2>
+      </div>
 
-                <div class="md:col-span-5 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center text-forest-950 font-bold">
-                            ♞
-                        </div>
-                        <span class="font-serif font-bold text-xl text-white">UKS TSz Zieloni Zielonka</span>
-                    </div>
-                    <p class="text-sm text-ivory-200/75 leading-relaxed max-w-md">
-                        Uczniowski Klub Sportowy Towarzystwo Szachowe „Zieloni” Zielonka. Tradycja od 2005 roku, występy w I Lidze DMP (2022) oraz szkolenie w Markach przy ul. Lipowej 2E.
-                    </p>
-                </div>
-
-                <div class="md:col-span-3 space-y-2.5 text-sm">
-                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Nawigacja</h4>
-                    <ul class="space-y-2 text-ivory-200/80">
-                        <li><a href="#o-klubie" class="hover:text-gold-400 transition-colors">O klubie</a></li>
-                        <li><a href="#wiadomosci" class="hover:text-gold-400 transition-colors">Wiadomości</a></li>
-                        <li><a href="#galeria" class="hover:text-gold-400 transition-colors">Galeria</a></li>
-                        <li><a href="#grafik" class="hover:text-gold-400 transition-colors">Grafik zajęć</a></li>
-                        <li><a href="#oferta" class="hover:text-gold-400 transition-colors">Oferta</a></li>
-                        <li><a href="#zagadka" class="hover:text-gold-400 transition-colors">Zagadka dnia</a></li>
-                        <li><a href="#kontakt" class="hover:text-gold-400 transition-colors">Kontakt</a></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-4 space-y-2.5 text-sm">
-                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-3">Dane kontaktowe</h4>
-                    <p class="text-ivory-200/85">
-                        <strong>Adres:</strong>
-                        <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">
-                            ul. Lipowa 2E, 05-270 Marki
-                        </a>
-                    </p>
-                    <p class="text-ivory-200/85"><strong>Telefon:</strong> <a href="tel:+48501353085" class="text-gold-400 hover:underline">+48 501 353 085</a></p>
-                    <p class="text-ivory-200/85"><strong>E-mail:</strong> <a href="mailto:uks.tsz.zielonizielonka@gmail.com" class="text-gold-400 hover:underline break-all">uks.tsz.zielonizielonka@gmail.com</a></p>
-                    <p class="text-ivory-200/85"><strong>Strona:</strong> <a href="https://szachymarki.pl" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">szachymarki.pl</a></p>
-                </div>
-
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-200/60">
-                <p>© <span id="current-year"></span> UKS TSz Zieloni Zielonka. Wszelkie prawa zastrzeżone.</p>
-                <p>szachymarki.pl • Zielonka & Marki</p>
-            </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <span class="text-gold-400 font-serif text-3xl font-bold">01</span>
+          <h3 class="font-bold text-lg text-white mt-3">Zajęcia grupowe</h3>
+          <p class="text-stone-300 text-sm mt-2 leading-relaxed">Regularne cotygodniowe treningi w małych grupach dopasowanych do wieku i poziomu gry.</p>
         </div>
-    </footer>
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <span class="text-emeraldClub font-serif text-3xl font-bold">02</span>
+          <h3 class="font-bold text-lg text-white mt-3">Turnieje klasyfikacyjne</h3>
+          <p class="text-stone-300 text-sm mt-2 leading-relaxed">Organizacja i opieka trenerska podczas zawodów pozwalających zdobyć kategorie PZSzach.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <span class="text-gold-400 font-serif text-3xl font-bold">03</span>
+          <h3 class="font-bold text-lg text-white mt-3">Rozgrywki ligowe</h3>
+          <p class="text-stone-300 text-sm mt-2 leading-relaxed">Możliwość reprezentowania barw UKS TSz Zieloni Zielonka w rozgrywkach drużynowych.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <span class="text-emeraldClub font-serif text-3xl font-bold">04</span>
+          <h3 class="font-bold text-lg text-white mt-3">Konsultacje i analiza</h3>
+          <p class="text-stone-300 text-sm mt-2 leading-relaxed">Wspólne omawianie partii turniejowych, budowanie repertuaru debiutowego i trening taktyczny.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== SKRYPTY INTERAKTYWNE ==================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Aktualny rok w stopce
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
+  <!-- ZAGADKA DNIA (ROZBUDOWANY ZESTAW MOTYWÓW TAKTYCZNYCH) -->
+  <section id="zagadka" class="py-20 sm:py-24 bg-cream-100 border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Trening taktyczny</span>
+            <span id="puzzle-badge" class="px-3 py-1 rounded-full bg-forest-900 text-gold-400 text-xs font-bold">
+              Mat w 1 ruchu
+            </span>
+          </div>
+
+          <h2 id="puzzle-title" class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+            Mat na ostatniej linii
+          </h2>
+
+          <!-- Wybór konkretnej zagadki / motywu -->
+          <div id="puzzle-selector" class="flex flex-wrap gap-2 pt-1"></div>
+
+          <p id="puzzle-desc" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Białe na posunięciu. Kliknij figurę białych, a następnie pole docelowe, aby wykonać najlepszy ruch.
+          </p>
+
+          <div id="puzzle-status" class="p-4 rounded-2xl bg-white border border-stone-200 text-sm font-medium text-forest-900">
+            Ruch: <strong>Białe na posunięciu — kliknij figurę i pole docelowe</strong>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="resetPuzzle()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-forest-950 font-semibold text-sm transition">
+              Resetuj pozycję
+            </button>
+            <button type="button" onclick="showHint()" class="px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200/80 border border-amber-300 text-amber-950 font-semibold text-sm transition">
+              Podpowiedź 💡
+            </button>
+            <button type="button" onclick="nextPuzzle()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition">
+              Następne zadanie →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-[440px] bg-forest-950 p-3 sm:p-4 rounded-3xl shadow-2xl border border-forest-800">
+            <div id="chessboard" class="grid grid-cols-8 aspect-square w-full rounded-xl overflow-hidden border border-white/15 select-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT I AUTOMATYCZNY FORMULARZ ZAPISÓW -->
+  <section id="kontakt" class="py-20 sm:py-24 bg-cream-50">
+    <div id="zapisy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Dane kontaktowe -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Kontakt i lokalizacja</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 mt-2">
+              Dołącz do naszego klubu
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+              Masz pytania dotyczące doboru odpowiedniej grupy lub terminu pierwszej lekcji próbnej? Skontaktuj się z nami telefonicznie, mailowo, przez Facebooka lub wyślij zgłoszenie przez formularz.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-sm space-y-5">
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-stone-400">Adres zajęć stacjonarnych</span>
+              <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="font-bold text-forest-950 hover:text-gold-600 transition mt-1 inline-block">
+                ul. Lipowa 2E, 05-270 Marki (Zobacz w Google Maps →)
+              </a>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-stone-400">Telefon kontaktowy</span>
+              <a href="tel:+48501353085" class="font-bold text-forest-950 hover:text-gold-600 transition mt-1 inline-block">
+                +48 501 353 085
+              </a>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-stone-400">Adres e-mail klubu</span>
+              <a href="mailto:uks.tsz.zielonizielonka@gmail.com" class="font-bold text-forest-950 hover:text-gold-600 transition mt-1 inline-block break-all">
+                uks.tsz.zielonizielonka@gmail.com
+              </a>
+            </div>
+            <div class="pt-2 border-t border-stone-100">
+              <span class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Media społecznościowe</span>
+              <a
+                href="https://www.facebook.com/people/UKS-TSz-Zieloni-Zielonka/61596424238570/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm transition shadow-sm"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+                <span>UKS TSz Zieloni Zielonka na Facebooku →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formularz zgłoszeniowy wysyłający bezpośrednio na e-mail klubu -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-stone-200/80 shadow-lg">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">Formularz zapisów na zajęcia</h3>
+          <p class="text-sm text-stone-600 mt-1.5">
+            Zgłoszenie zostanie wysłane bezpośrednio na skrzynkę klubu (<strong>uks.tsz.zielonizielonka@gmail.com</strong>).
+          </p>
+
+          <form id="enrollment-form" class="mt-6 space-y-4">
+            <input type="hidden" name="_subject" value="Nowe zgłoszenie na zajęcia szachowe — szachymarki.pl" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" style="display:none" />
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="participant-name" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">Imię i nazwisko uczestnika *</label>
+                <input id="participant-name" name="Uczestnik" type="text" required placeholder="np. Jan Kowalski" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="participant-age" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">Wiek / rocznik uczestnika *</label>
+                <input id="participant-age" name="Wiek_rocznik" type="text" required placeholder="np. 9 lat (2017)" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="parent-phone" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">Telefon kontaktowy *</label>
+                <input id="parent-phone" name="Telefon" type="tel" required placeholder="np. 500 600 700" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="parent-email" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">E-mail zwrotny *</label>
+                <input id="parent-email" name="email" type="email" required placeholder="np. rodzic@domena.pl" class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="group-select" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">Preferowana grupa zajęciowa *</label>
+              <select id="group-select" name="Wybrana_grupa" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm bg-white">
+                <option value="Poniedziałek 16:00–18:00 (Grupa dziecięca / początkująca)">Poniedziałek 16:00–18:00 (Grupa dziecięca / początkująca)</option>
+                <option value="Wtorek 16:15–18:15 (Grupa średniozaawansowana)">Wtorek 16:15–18:15 (Grupa średniozaawansowana)</option>
+                <option value="Czwartek 17:30–20:30 (Grupa zaawansowana)">Czwartek 17:30–20:30 (Grupa zaawansowana)</option>
+                <option value="Proszę o pomoc w doborze grupy">Nie wiem — proszę o pomoc w doborze grupy</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message-notes" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">Dodatkowe informacje (np. posiadana kategoria szachowa)</label>
+              <textarea id="message-notes" name="Wiadomosc" rows="3" placeholder="Opcjonalnie: doświadczenie szachowe, kategoria PZSzach, pytania..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"></textarea>
+            </div>
+
+            <button id="submit-btn" type="submit" class="w-full py-4 px-6 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-forest-950/15">
+              Wyślij zgłoszenie na zajęcia →
+            </button>
+
+            <div id="form-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOPKA -->
+  <footer class="bg-forest-950 text-stone-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-forest-900 border border-emeraldClub/40 overflow-hidden shrink-0 flex items-center justify-center">
+              <img
+                src="logo.png"
+                alt="Logo UKS TSz Zieloni Zielonka"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span style="display:none;" class="text-emeraldClub text-lg">♞</span>
+            </div>
+            <span class="font-serif text-2xl font-bold text-white">UKS TSz Zieloni Zielonka</span>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed max-w-md">
+            Uczniowski Klub Sportowy Towarzystwo Szachowe „Zieloni” Zielonka. Krzewimy kulturę szachową, szkolimy dzieci, młodzież i dorosłych od 2005 roku.
+          </p>
+          <div>
+            <a
+              href="https://www.facebook.com/people/UKS-TSz-Zieloni-Zielonka/61596424238570/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-bold transition shadow-md"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+              </svg>
+              <span>Śledź nas na Facebooku</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">Nawigacja</p>
+          <a href="#o-klubie" class="block hover:text-gold-400 transition">O klubie i osiągnięcia</a>
+          <a href="#wiadomosci" class="block hover:text-gold-400 transition">Wiadomości</a>
+          <a href="galeria.html" class="block hover:text-gold-400 transition">Galeria</a>
+          <a href="#grafik" class="block hover:text-gold-400 transition">Grafik zajęć szachowych</a>
+          <a href="#zagadka" class="block hover:text-gold-400 transition">Zagadka dnia</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">Dane klubu</p>
+          <p><strong class="text-white">Adres:</strong> <a href="https://maps.app.goo.gl/ScqvtAX9UWpciN248" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 underline">ul. Lipowa 2E, 05-270 Marki</a></p>
+          <p><strong class="text-white">Telefon:</strong> <a href="tel:+48501353085" class="hover:text-gold-400">+48 501 353 085</a></p>
+          <p><strong class="text-white">E-mail:</strong> <a href="mailto:uks.tsz.zielonizielonka@gmail.com" class="hover:text-gold-400">uks.tsz.zielonizielonka@gmail.com</a></p>
+          <p><strong class="text-white">Facebook:</strong> <a href="https://www.facebook.com/people/UKS-TSz-Zieloni-Zielonka/61596424238570/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 underline">UKS TSz Zieloni Zielonka</a></p>
+          <p><strong class="text-white">Strona:</strong> szachymarki.pl</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+        <p>© 2026 UKS TSz Zieloni Zielonka. Wszelkie prawa zastrzeżone.</p>
+        <p>Siedziba zajęć: ul. Lipowa 2E, Marki</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL PODGLĄDU PLAKATU -->
+  <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closePosterModal();">
+    <div class="relative max-w-3xl w-full bg-forest-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
+        <h4 id="poster-modal-title" class="font-bold text-sm sm:text-base pr-4"></h4>
+        <button type="button" onclick="closePosterModal()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white">Zamknij ✕</button>
+      </div>
+      <div class="p-4 bg-black/50 flex justify-center max-h-[80vh] overflow-auto">
+        <img id="poster-modal-img" src="" alt="Podgląd plakatu" class="max-h-[74vh] w-auto rounded-xl object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Menu mobilne
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Wybór terminu z grafiku i przewinięcie do formularza
+    function selectGroupAndScroll(groupValue) {
+      const select = document.getElementById('group-select');
+      if (select) select.value = groupValue;
+      document.getElementById('zapisy').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Podgląd plakatów w modalu
+    function openPosterModal(src, title) {
+      const modal = document.getElementById('poster-modal');
+      document.getElementById('poster-modal-img').src = src;
+      document.getElementById('poster-modal-title').textContent = title;
+      modal.classList.remove('hidden');
+    }
+
+    function closePosterModal() {
+      document.getElementById('poster-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ROZBUDOWANA SZACHOWNICA 8x8 Z RÓŻNYMI MOTYWAMI TAKTYCZNYMI
+    // =========================================================================
+    const piecesUnicode = {
+      K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+      k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
+    };
+
+    const puzzles = [
+      {
+        shortName: '1. Mat w 1 ruchu',
+        badge: 'Mat w 1 ruchu',
+        title: 'Mat na ostatniej linii',
+        desc: 'Czarny król jest uwięziony za własnymi pionami na 8. linii. Białe na posunięciu — daj mata jednym ruchem wieży!',
+        hint: 'Przesuń białą wieżę z pola a2 na samą górę szachownicy (a8).',
+        successMsg: 'Brawo! Wieża na a8 daje mata na ostatniej linii — czarny król nie ma ucieczki przed własnymi pionami!',
+        board: {
+          '0-6': 'k', '1-5': 'p', '1-6': 'p', '1-7': 'p',
+          '6-0': 'R', '7-6': 'K'
+        },
+        solution: { from: '6-0', to: '0-0' }
+      },
+      {
+        shortName: '2. Widełki skoczkiem',
+        badge: 'Podwójne uderzenie (Widełki)',
+        title: 'Królewskie widełki skoczkiem',
+        desc: 'Białe na posunięciu. Znajdź ruch skoczkiem, który jednocześnie zaatakuje czarnego króla i czarnego hetmana!',
+        hint: 'Skoczek z d4 może skoczyć na pole c6, szachując króla na e7 i atakując hetmana na a7.',
+        successMsg: 'Znakomicie! Widełki skoczkiem na c6 — czarny król musi uciekać przed szachem, a biały skoczek zdobędzie hetmana!',
+        board: {
+          '1-4': 'k', '1-0': 'q', '2-7': 'p',
+          '4-3': 'N', '6-6': 'P', '7-6': 'K'
+        },
+        solution: { from: '4-3', to: '2-2' }
+      },
+      {
+        shortName: '3. Związanie',
+        badge: 'Związanie bezwzględne',
+        title: 'Wykorzystaj związanie gońcem',
+        desc: 'Czarna wieża na d7 stoi na jednej przekątnej ze swoim królem. Białe na posunięciu — zwiąż i zdobądź figurę!',
+        hint: 'Ustaw białego gońca z f3 na polu g4, atakując związaną wieżę na d7.',
+        successMsg: 'Świetnie! Goniec na g4 atakuje wieżę na d7, która nie może uciec, ponieważ odsłoniłaby własnego króla na b5!',
+        board: {
+          '3-1': 'k', '1-3': 'r', '2-1': 'p',
+          '5-5': 'B', '6-6': 'P', '7-6': 'K'
+        },
+        solution: { from: '5-5', to: '4-6' }
+      },
+      {
+        shortName: '4. Szach z odkrycia',
+        badge: 'Atak z odsłony',
+        title: 'Szach z odsłony po otwartej linii',
+        desc: 'Biała wieża na e1 patrzy prosto na czarnego króla na e8, a drogę zasłania biały skoczek. Odsłoń szacha i zdobądź hetmana!',
+        hint: 'Odskocz białym skoczkiem z e4 na c5 (lub g5) — wieża z e1 da szacha królowi, a skoczek zaatakuje czarnego hetmana na a6.',
+        successMsg: 'Genialnie! Szach z odsłony od wieży na e1 zmusza króla do obrony, a skoczek z c5 zbije czarnego hetmana!',
+        board: {
+          '0-4': 'k', '2-0': 'q', '1-3': 'p',
+          '4-4': 'N', '7-4': 'R', '7-6': 'K'
+        },
+        solution: { from: '4-4', to: '3-2' }
+      },
+      {
+        shortName: '5. Mat z pomocą gońca',
+        badge: 'Mat w 1 ruchu',
+        title: 'Atak na punkt f7',
+        desc: 'Klasyczny motyw matowy z udziałem hetmana i gońca. Białe na posunięciu — zakończ partię w jednym ruchu!',
+        hint: 'Biały goniec z c4 broni pola f7 — uderz tam hetmanem z h5.',
+        successMsg: 'Szach-mat! Hetman na f7 chroniony przez gońca z c4 odbiera czarnemu królowi wszystkie pola ucieczki!',
+        board: {
+          '0-4': 'k', '0-3': 'q', '0-5': 'b', '1-3': 'p', '1-4': 'p',
+          '3-7': 'Q', '4-2': 'B', '7-6': 'K'
+        },
+        solution: { from: '3-7', to: '1-5' }
+      },
+      {
+        shortName: '6. Odciągnięcie obrońcy',
+        badge: 'Odciągnięcie',
+        title: 'Odciągnij obrońcę ostatniej linii',
+        desc: 'Czarna wieża na d8 pilnuje 8. linii przed matem. Białe na posunięciu — znajdź taktyczne uderzenie!',
+        hint: 'Zbij czarną wieżę na d8 swoim hetmanem z d1 — gdy król odbije, biała wieża z e1 wejdzie na e8 z matem!',
+        successMsg: 'Brawo! Po zbiciu na d8 czarny król zostaje odciągnięty od obrony pola e8, gdzie wkracza biała wieża!',
+        board: {
+          '0-6': 'k', '0-3': 'r', '1-5': 'p', '1-6': 'p', '1-7': 'p',
+          '7-3': 'Q', '7-4': 'R', '7-6': 'K'
+        },
+        solution: { from: '7-3', to: '0-3' }
+      }
+    ];
+
+    let currentPuzzleIndex = 0;
+    let currentBoard = {};
+    let selectedSquare = null;
+    let solved = false;
+
+    function renderPuzzleSelector() {
+      const selectorEl = document.getElementById('puzzle-selector');
+      selectorEl.innerHTML = '';
+      puzzles.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = idx === currentPuzzleIndex;
+        btn.className = `px-3 py-1.5 rounded-full text-xs font-bold transition ${
+          isActive
+            ? 'bg-gold-500 text-forest-950 shadow-sm'
+            : 'bg-white hover:bg-stone-200/70 text-forest-900 border border-stone-200'
+        }`;
+        btn.textContent = p.shortName;
+        btn.addEventListener('click', () => loadPuzzle(idx));
+        selectorEl.appendChild(btn);
+      });
+    }
+
+    function loadPuzzle(idx) {
+      currentPuzzleIndex = idx % puzzles.length;
+      const p = puzzles[currentPuzzleIndex];
+      currentBoard = { ...p.board };
+      selectedSquare = null;
+      solved = false;
+
+      document.getElementById('puzzle-badge').textContent = p.badge;
+      document.getElementById('puzzle-title').textContent = p.title;
+      document.getElementById('puzzle-desc').textContent = p.desc;
+
+      const statusEl = document.getElementById('puzzle-status');
+      statusEl.className = 'p-4 rounded-2xl bg-white border border-stone-200 text-sm font-medium text-forest-900';
+      statusEl.innerHTML = 'Ruch: <strong>Białe na posunięciu — kliknij figurę i pole docelowe</strong>';
+
+      renderPuzzleSelector();
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById('chessboard');
+      boardEl.innerHTML = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const key = `${r}-${c}`;
+          const isLight = (r + c) % 2 === 0;
+          const sq = document.createElement('button');
+          sq.type = 'button';
+          sq.className = `aspect-square flex items-center justify-center text-2xl sm:text-3xl transition ${
+            isLight ? 'bg-[#ebe5d5]' : 'bg-[#285c3e]'
+          } ${selectedSquare === key ? 'ring-4 ring-inset ring-gold-400' : ''}`;
+
+          const piece = currentBoard[key];
+          if (piece) {
+            sq.textContent = piecesUnicode[piece];
+            sq.classList.add(piece === piece.toUpperCase() ? 'text-white' : 'text-neutral-950');
+            if (piece === piece.toUpperCase()) {
+              sq.style.textShadow = '0 1px 3px rgba(0,0,0,0.75)';
             }
+          }
 
-            // 1. Obsługa menu mobilnego
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+          sq.addEventListener('click', () => handleSquareClick(key));
+          boardEl.appendChild(sq);
+        }
+      }
+    }
 
-            function toggleMobileMenu() {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    iconOpen.classList.add('hidden');
-                    iconClose.classList.remove('hidden');
-                    mobileBtn.setAttribute('aria-expanded', 'true');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    iconOpen.classList.remove('hidden');
-                    iconClose.classList.add('hidden');
-                    mobileBtn.setAttribute('aria-expanded', 'false');
-                }
-            }
+    function handleSquareClick(key) {
+      if (solved) return;
+      const piece = currentBoard[key];
+      const statusEl = document.getElementById('puzzle-status');
+      const p = puzzles[currentPuzzleIndex];
 
-            mobileBtn.addEventListener('click', toggleMobileMenu);
-            mobileLinks.forEach(link => link.addEventListener('click', () => {
-                if (!mobileMenu.classList.contains('hidden')) {
-                    toggleMobileMenu();
-                }
-            }));
+      if (piece && piece === piece.toUpperCase()) {
+        selectedSquare = key;
+        renderBoard();
+        return;
+      }
 
-            // 2. Rozwijanie pełnych szczegółów turniejów w sekcji Wiadomości
-            const detailButtons = document.querySelectorAll('.toggle-details-btn');
-            detailButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const targetId = btn.getAttribute('data-target');
-                    const detailsEl = document.getElementById(targetId);
-                    if (!detailsEl) return;
+      if (selectedSquare) {
+        const sol = p.solution;
+        if (selectedSquare === sol.from && key === sol.to) {
+          currentBoard[key] = currentBoard[selectedSquare];
+          delete currentBoard[selectedSquare];
+          selectedSquare = null;
+          solved = true;
+          renderBoard();
+          statusEl.className = 'p-4 rounded-2xl bg-emeraldClub/15 border border-emeraldClub text-sm font-bold text-forest-950';
+          statusEl.textContent = p.successMsg;
+        } else {
+          selectedSquare = null;
+          renderBoard();
+          statusEl.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-300 text-sm font-medium text-amber-950';
+          statusEl.textContent = 'To nie jest najsilniejszy ruch w tej pozycji. Spróbuj ponownie lub kliknij „Podpowiedź”!';
+        }
+      }
+    }
 
-                    const isHidden = detailsEl.classList.contains('hidden');
-                    const labelEl = btn.querySelector('.btn-label');
-                    const iconEl = btn.querySelector('svg');
+    function showHint() {
+      const statusEl = document.getElementById('puzzle-status');
+      statusEl.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-300 text-sm font-medium text-amber-950';
+      statusEl.innerHTML = `💡 <strong>Podpowiedź:</strong> ${puzzles[currentPuzzleIndex].hint}`;
+    }
 
-                    if (isHidden) {
-                        detailsEl.classList.remove('hidden');
-                        btn.setAttribute('aria-expanded', 'true');
-                        if (labelEl) labelEl.textContent = 'Zwiń szczegóły';
-                        if (iconEl) iconEl.classList.add('rotate-180');
-                    } else {
-                        detailsEl.classList.add('hidden');
-                        btn.setAttribute('aria-expanded', 'false');
-                        if (labelEl) labelEl.textContent = 'Rozwiń pełne szczegóły';
-                        if (iconEl) iconEl.classList.remove('rotate-180');
-                    }
-                });
-            });
+    function resetPuzzle() {
+      loadPuzzle(currentPuzzleIndex);
+    }
 
-            // 3. Filtrowanie harmonogramu 3 grup stacjonarnych
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const scheduleCards = document.querySelectorAll('.schedule-card');
+    function nextPuzzle() {
+      loadPuzzle(currentPuzzleIndex + 1);
+    }
 
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterButtons.forEach(b => {
-                        b.classList.remove('bg-forest-900', 'text-gold-400', 'shadow-md', 'font-bold');
-                        b.classList.add('bg-white', 'text-forest-900', 'border', 'border-ivory-300', 'font-semibold');
-                    });
-                    btn.classList.remove('bg-white', 'text-forest-900', 'border', 'border-ivory-300', 'font-semibold');
-                    btn.classList.add('bg-forest-900', 'text-gold-400', 'shadow-md', 'font-bold');
+    loadPuzzle(0);
 
-                    const filterValue = btn.getAttribute('data-filter');
+    // Automatyczna wysyłka formularza na uks.tsz.zielonizielonka@gmail.com
+    const form = document.getElementById('enrollment-form');
+    const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
 
-                    scheduleCards.forEach(card => {
-                        const cardCategory = card.getAttribute('data-category');
-                        if (filterValue === 'all' || cardCategory === filterValue) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wysyłanie zgłoszenia...';
+      feedback.classList.add('hidden');
 
-            // 4. Obsługa formularza zgłoszeniowego -> uks.tsz.zielonizielonka@gmail.com
-            const regForm = document.getElementById('registration-form');
-            const formConfirmation = document.getElementById('form-confirmation');
-            const confirmationDetails = document.getElementById('confirmation-details');
-            const mailtoDirectLink = document.getElementById('mailto-direct-link');
-            const resetFormBtn = document.getElementById('reset-form-btn');
-            const clubEmail = 'uks.tsz.zielonizielonka@gmail.com';
-
-            regForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('participant-name').value.trim();
-                const age = document.getElementById('participant-age').value.trim();
-                const group = document.getElementById('selected-group').value;
-                const phone = document.getElementById('contact-phone').value.trim();
-                const email = document.getElementById('contact-email').value.trim();
-                const message = document.getElementById('additional-message').value.trim();
-
-                confirmationDetails.innerHTML = `Zgłoszenie uczestnika <strong>${name}</strong> na grupę <strong>${group}</strong> zostało przygotowane do wysłania na adres <strong>${clubEmail}</strong> (kontakt: <strong>${phone}</strong>).`;
-
-                const subject = encodeURIComponent(`Zgłoszenie na zajęcia: ${name} (${group})`);
-                const body = encodeURIComponent(
-                    `Imię i nazwisko uczestnika: ${name}\n` +
-                    `Wiek i poziom: ${age}\n` +
-                    `Wybrana grupa: ${group}\n` +
-                    `Telefon kontaktowy: ${phone}\n` +
-                    `E-mail nadawcy: ${email || 'nie podano'}\n` +
-                    `Wiadomość: ${message || 'brak'}`
-                );
-                mailtoDirectLink.href = `mailto:${clubEmail}?subject=${subject}&body=${body}`;
-
-                regForm.classList.add('hidden');
-                formConfirmation.classList.remove('hidden');
-            });
-
-            resetFormBtn.addEventListener('click', () => {
-                regForm.reset();
-                formConfirmation.classList.add('hidden');
-                regForm.classList.remove('hidden');
-            });
-
-            // 5. Interaktywna Zagadka Dnia (Mat w 1 ruchu)
-            const pieceSymbols = {
-                'wK': '♔', 'wQ': '♕', 'wR': '♖', 'wB': '♗', 'wN': '♘', 'wP': '♙',
-                'bK': '♚', 'bQ': '♛', 'bR': '♜', 'bB': '♝', 'bN': '♞', 'bP': '♟'
-            };
-
-            const puzzles = [
-                {
-                    title: 'Zadanie 1: Mat na ostatniej linii',
-                    hint: 'Wieża białych może zadać decydujący cios na 8. linii.',
-                    pieces: {
-                        'g8': 'bK', 'f7': 'bP', 'g7': 'bP', 'h7': 'bP',
-                        'd1': 'wR', 'g1': 'wK', 'f2': 'wP', 'g2': 'wP'
-                    },
-                    solution: { from: 'd1', to: 'd8' }
-                },
-                {
-                    title: 'Zadanie 2: Mat przy wsparciu Gońca',
-                    hint: 'Hetman białych wchodzi na pole f7 chronione przez gońca z c4.',
-                    pieces: {
-                        'g8': 'bK', 'f7': 'bP', 'h7': 'bP', 'a8': 'bR',
-                        'c4': 'wB', 'h5': 'wQ', 'g1': 'wK'
-                    },
-                    solution: { from: 'h5', to: 'f7' }
-                },
-                {
-                    title: 'Zadanie 3: Mat z udziałem Skoczka i Hetmana',
-                    hint: 'Skoczek z f5 pilnuje pola ucieczki — Hetman daje mata na g7.',
-                    pieces: {
-                        'h8': 'bK', 'g8': 'bR', 'h7': 'bP',
-                        'f5': 'wN', 'd4': 'wQ', 'b1': 'wK'
-                    },
-                    solution: { from: 'd4', to: 'g7' }
-                }
-            ];
-
-            let currentPuzzleIndex = 0;
-            let boardState = {};
-            let selectedSquare = null;
-            let puzzleSolved = false;
-
-            const chessboardEl = document.getElementById('chessboard');
-            const puzzleStatusEl = document.getElementById('puzzle-status');
-            const resetPuzzleBtn = document.getElementById('puzzle-reset-btn');
-            const nextPuzzleBtn = document.getElementById('puzzle-next-btn');
-
-            function loadPuzzle(index) {
-                const puzzle = puzzles[index];
-                boardState = { ...puzzle.pieces };
-                selectedSquare = null;
-                puzzleSolved = false;
-                puzzleStatusEl.innerHTML = `<span class="text-gold-400 font-bold">${puzzle.title}:</span> Białe na ruchu — daj mata w 1 ruchu!`;
-                puzzleStatusEl.className = 'p-4 rounded-2xl bg-forest-950/70 border border-forest-700 text-sm font-medium text-ivory-100';
-                renderBoard();
-            }
-
-            function renderBoard() {
-                chessboardEl.innerHTML = '';
-                const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-
-                for (let row = 8; row >= 1; row--) {
-                    for (let col = 0; col < 8; col++) {
-                        const squareId = files[col] + row;
-                        const isLight = (row + col) % 2 !== 0;
-
-                        const sqEl = document.createElement('div');
-                        sqEl.dataset.square = squareId;
-                        sqEl.className = `chess-square text-2xl sm:text-4xl cursor-pointer transition-colors relative ${
-                            isLight ? 'bg-ivory-200' : 'bg-forest-700'
-                        }`;
-
-                        if (selectedSquare === squareId) {
-                            sqEl.classList.add('square-selected');
-                        }
-
-                        if (col === 0) {
-                            const rankLabel = document.createElement('span');
-                            rankLabel.textContent = row;
-                            rankLabel.className = `absolute top-0.5 left-1 text-[10px] font-bold ${isLight ? 'text-forest-800/70' : 'text-ivory-200/70'}`;
-                            sqEl.appendChild(rankLabel);
-                        }
-
-                        const pieceCode = boardState[squareId];
-                        if (pieceCode) {
-                            const pieceSpan = document.createElement('span');
-                            pieceSpan.textContent = pieceSymbols[pieceCode];
-                            pieceSpan.className = pieceCode.startsWith('w')
-                                ? 'text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.85)] hover:scale-110 transition-transform'
-                                : 'text-forest-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.4)]';
-                            sqEl.appendChild(pieceSpan);
-                        }
-
-                        sqEl.addEventListener('click', () => handleSquareClick(squareId));
-                        chessboardEl.appendChild(sqEl);
-                    }
-                }
-            }
-
-            function handleSquareClick(squareId) {
-                if (puzzleSolved) return;
-
-                const puzzle = puzzles[currentPuzzleIndex];
-                const clickedPiece = boardState[squareId];
-
-                if (clickedPiece && clickedPiece.startsWith('w')) {
-                    selectedSquare = squareId;
-                    renderBoard();
-                    return;
-                }
-
-                if (selectedSquare) {
-                    if (selectedSquare === puzzle.solution.from && squareId === puzzle.solution.to) {
-                        boardState[squareId] = boardState[selectedSquare];
-                        delete boardState[selectedSquare];
-                        selectedSquare = null;
-                        puzzleSolved = true;
-                        renderBoard();
-
-                        puzzleStatusEl.innerHTML = `🏆 <strong class="text-emerald-300">Szach-mat!</strong> Poprawne posunięcie: <strong>${puzzle.solution.from} → ${puzzle.solution.to}#</strong>.`;
-                        puzzleStatusEl.className = 'p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500 text-sm font-medium text-emerald-100';
-                    } else {
-                        puzzleStatusEl.innerHTML = `⚠️ To nie jest mat w 1 ruchu. <em>Podpowiedź: ${puzzle.hint}</em>`;
-                        puzzleStatusEl.className = 'p-4 rounded-2xl bg-amber-950/80 border border-amber-500/60 text-sm font-medium text-amber-100';
-                        selectedSquare = null;
-                        renderBoard();
-                    }
-                }
-            }
-
-            resetPuzzleBtn.addEventListener('click', () => loadPuzzle(currentPuzzleIndex));
-            nextPuzzleBtn.addEventListener('click', () => {
-                currentPuzzleIndex = (currentPuzzleIndex + 1) % puzzles.length;
-                loadPuzzle(currentPuzzleIndex);
-            });
-
-            loadPuzzle(0);
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://formsubmit.co/ajax/uks.tsz.zielonizielonka@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
         });
 
-        // Wybór grupy z harmonogramu lub oferty i przewinięcie do formularza
-        function selectScheduleGroup(groupName) {
-            const selectEl = document.getElementById('selected-group');
-            const targetSection = document.getElementById('zapisy');
-
-            let matched = false;
-            for (let i = 0; i < selectEl.options.length; i++) {
-                if (selectEl.options[i].value === groupName) {
-                    selectEl.selectedIndex = i;
-                    matched = true;
-                    break;
-                }
-            }
-
-            if (!matched) {
-                const opt = document.createElement('option');
-                opt.value = groupName;
-                opt.text = groupName;
-                selectEl.add(opt);
-                selectEl.value = groupName;
-            }
-
-            targetSection.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                document.getElementById('participant-name').focus();
-            }, 500);
+        if (response.ok) {
+          feedback.className = 'p-4 rounded-2xl bg-emeraldClub/15 border border-emeraldClub text-forest-950 text-sm font-semibold';
+          feedback.textContent = 'Dziękujemy! Twoje zgłoszenie zostało wysłane bezpośrednio do klubu UKS TSz Zieloni Zielonka. Skontaktujemy się wkrótce.';
+          feedback.classList.remove('hidden');
+          form.reset();
+        } else {
+          throw new Error('Błąd wysyłania');
         }
-    </script>
+      } catch (err) {
+        feedback.className = 'p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 text-sm font-medium';
+        feedback.innerHTML = 'Nie udało się wysłać formularza automatycznie. Napisz bezpośrednio na: <a href="mailto:uks.tsz.zielonizielonka@gmail.com" class="underline font-bold">uks.tsz.zielonizielonka@gmail.com</a> lub zadzwoń: <strong>501 353 085</strong>.';
+        feedback.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Wyślij zgłoszenie na zajęcia →';
+      }
+    });
+  </script>
 </body>
 </html>
