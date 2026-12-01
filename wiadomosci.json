@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Mistrzostwa Mazowsza Juniorów w Szachach Szybkich — Łochów",
+    "date": "5 grudnia 2026",
+    "tag": "Szachy Szybkie P'10+5",
+    "desc": "Turniej wojewódzki w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów) rozgrywany na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.",
+    "place": "Pałac i Folwark Łochów, ul. Marii Konopnickiej 10",
+    "system": "9 rund, tempo 10 min + 5 s",
+    "poster": "Plakat1.jpg"
+  },
+  {
+    "title": "Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa",
+    "date": "13 grudnia 2026",
+    "tag": "Szachy Błyskawiczne P'3+2",
+    "desc": "Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (ul. Świderska 93, Białołęka) na dystansie 11 rund dla juniorów zrzeszonych w klubach mazowieckich.",
+    "place": "SP nr 406, ul. Świderska 93, Warszawa",
+    "system": "11 rund, tempo 3 min + 2 s",
+    "poster": "Plakat2.jpg"
+  }
+]
