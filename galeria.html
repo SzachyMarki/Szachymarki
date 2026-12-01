@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galeria — UKS TSz Zieloni Zielonka | szachymarki.pl</title>
-  <meta name="description" content="Galeria zdjęć z zajęć szachowych w Markach oraz turniejów klubu UKS TSz Zieloni Zielonka." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,29 +40,13 @@
       }
     }
   </script>
-  <style>
-    body {
-      background-color: #fcfbf8;
-      color: #16221b;
-    }
-    .chess-pattern {
-      background-image:
-        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
-      background-size: 44px 44px;
-      background-position: 0 0, 0 22px, 22px -22px, -22px 0;
-    }
-  </style>
 </head>
-<body class="font-sans antialiased selection:bg-forest-800 selection:text-white flex flex-col min-h-screen">
+<body class="bg-cream-50 text-forest-950 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- NAWIGACJA -->
   <header class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur-md border-b border-white/10 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
-        <div class="w-12 h-12 rounded-full bg-forest-900 border border-emeraldClub/40 flex items-center justify-center overflow-hidden shadow-md">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-forest-900 border border-emeraldClub/40 flex items-center justify-center overflow-hidden">
           <img
             src="logo.png"
             alt="Logo UKS TSz Zieloni Zielonka"
@@ -73,178 +56,130 @@
           <div style="display:none;" class="w-full h-full items-center justify-center bg-neutral-900 text-emeraldClub font-bold text-lg">♞</div>
         </div>
         <div>
-          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight leading-none text-white group-hover:text-gold-400 transition">UKS TSz Zieloni</span>
-          <span class="block text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1">Zielonka • Marki</span>
+          <span class="block font-serif text-xl sm:text-2xl font-bold leading-none text-white group-hover:text-gold-400 transition">UKS TSz Zieloni</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold mt-1">Galeria klubowa</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-200">
-        <a href="index.html#o-klubie" class="hover:text-gold-400 transition">O klubie</a>
-        <a href="index.html#wiadomosci" class="hover:text-gold-400 transition">Wiadomości</a>
-        <a href="galeria.html" class="text-gold-400 font-semibold transition">Galeria</a>
-        <a href="index.html#grafik" class="hover:text-gold-400 transition">Grafik zajęć</a>
-        <a href="index.html#oferta" class="hover:text-gold-400 transition">Oferta</a>
-        <a href="index.html#zagadka" class="hover:text-gold-400 transition">Zagadka dnia</a>
-        <a href="index.html#kontakt" class="hover:text-gold-400 transition">Kontakt</a>
-      </nav>
-
       <div class="flex items-center gap-3">
-        <a href="index.html#zapisy" class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm px-5 py-2.5 rounded-full transition shadow-lg shadow-black/20">
-          Zapisz się na zajęcia
-          <span aria-hidden="true">→</span>
+        <a href="index.html" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition">
+          ← Strona główna
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <a href="index.html#zapisy" class="px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 text-sm font-bold transition">
+          Zapisz się →
+        </a>
       </div>
-    </div>
-
-    <!-- Menu mobilne -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-forest-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
-      <a href="index.html#o-klubie" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">O klubie</a>
-      <a href="index.html#wiadomosci" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Wiadomości</a>
-      <a href="galeria.html" class="block py-2.5 px-3 rounded-lg bg-white/10 text-gold-400 font-semibold">Galeria</a>
-      <a href="index.html#grafik" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Grafik zajęć</a>
-      <a href="index.html#oferta" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Oferta</a>
-      <a href="index.html#zagadka" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Zagadka dnia</a>
-      <a href="index.html#kontakt" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-stone-100">Kontakt</a>
-      <a href="index.html#zapisy" class="mt-3 block text-center bg-gold-500 text-forest-950 font-bold py-3 rounded-xl">Zapisz się na zajęcia →</a>
     </div>
   </header>
 
-  <!-- NAGŁÓWEK GALERII -->
-  <section class="bg-forest-950 chess-pattern text-white py-14 sm:py-20 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300 mb-4 transition">
-        ← Powrót na stronę główną
-      </a>
-      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white">Galeria klubowa</h1>
-      <p class="mt-3 text-stone-300 max-w-2xl text-base sm:text-lg">
-        Zdjęcia z treningów szachowych w Markach przy ul. Lipowej 2E oraz turniejów klubu UKS TSz Zieloni Zielonka. Kliknij wybrane zdjęcie, aby powiększyć.
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Kronika wydarzeń</span>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-forest-950 mt-2">
+        Galeria zdjęć klubu
+      </h1>
+      <p class="text-stone-600 text-base mt-3 leading-relaxed">
+        Zdjęcia z zajęć szachowych w Markach, turniejów oraz komunikatów klubowych. Kliknij dowolne zdjęcie, aby powiększyć.
       </p>
     </div>
-  </section>
 
-  <!-- SIATKA ZDJĘĆ (1.jpg - 10.jpg) -->
-  <main class="flex-1 py-14 sm:py-20 bg-cream-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-    </div>
+    <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </main>
 
-  <!-- STOPKA -->
-  <footer class="bg-forest-950 text-stone-300 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-forest-900 border border-emeraldClub/40 overflow-hidden flex items-center justify-center">
-          <img src="logo.png" alt="Logo UKS TSz Zieloni Zielonka" class="w-full h-full object-cover" onerror="this.style.display='none';" />
-        </div>
-        <div>
-          <span class="block font-serif text-lg font-bold text-white leading-none">UKS TSz Zieloni Zielonka</span>
-          <span class="text-xs text-stone-400">ul. Lipowa 2E, 05-270 Marki • szachymarki.pl</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-6 text-sm">
-        <a href="index.html" class="hover:text-gold-400 transition">Strona główna</a>
-        <a href="index.html#grafik" class="hover:text-gold-400 transition">Grafik zajęć</a>
-        <a href="index.html#zapisy" class="hover:text-gold-400 transition">Zapisy</a>
-      </div>
+  <footer class="bg-forest-950 text-stone-400 text-xs border-t border-white/10 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 UKS TSz Zieloni Zielonka • szachymarki.pl</p>
+      <a href="index.html" class="text-gold-400 hover:underline">Wróć na stronę główną</a>
     </div>
   </footer>
 
-  <!-- LIGHTBOX DO POWIĘKSZANIA ZDJĘĆ -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closeLightbox();">
-    <div class="relative max-w-5xl w-full bg-forest-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+  <!-- MODAL PODGLĄDU ZDJĘCIA -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closePhotoModal();">
+    <div class="relative max-w-4xl w-full bg-forest-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
-        <p id="lightbox-caption" class="font-medium text-sm sm:text-base text-stone-200"></p>
-        <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
-          Zamknij ✕
-        </button>
+        <h4 id="photo-modal-caption" class="font-bold text-sm sm:text-base pr-4"></h4>
+        <button type="button" onclick="closePhotoModal()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white">Zamknij ✕</button>
       </div>
-      <div class="bg-black flex items-center justify-center max-h-[82vh] overflow-auto">
-        <img id="lightbox-img" src="" alt="Powiększone zdjęcie" class="max-h-[80vh] w-auto object-contain" />
+      <div class="p-4 bg-black/50 flex justify-center max-h-[82vh] overflow-auto">
+        <img id="photo-modal-img" src="" alt="Podgląd zdjęcia" class="max-h-[75vh] w-auto rounded-xl object-contain" />
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // LISTA ZDJĘĆ W GALERII (TUTAJ DODAJESZ KOLEJNE PLIKI)
-    // =========================================================================
-    const photos = [
-      { file: '1.jpg',  title: 'Zajęcia szachowe w Markach — zdjęcie 1' },
-      { file: '2.jpg',  title: 'Zajęcia szachowe w Markach — zdjęcie 2' },
-      { file: '3.jpg',  title: 'Zajęcia szachowe w Markach — zdjęcie 3' },
-      { file: '4.jpg',  title: 'Zajęcia szachowe w Markach — zdjęcie 4' },
-      { file: '5.jpg',  title: 'Zajęcia szachowe w Markach — zdjęcie 5' },
-      { file: '6.jpg',  title: 'Turnieje i treningi klubowe — zdjęcie 6' },
-      { file: '7.jpg',  title: 'Turnieje i treningi klubowe — zdjęcie 7' },
-      { file: '8.jpg',  title: 'Turnieje i treningi klubowe — zdjęcie 8' },
-      { file: '9.jpg',  title: 'Turnieje i treningi klubowe — zdjęcie 9' },
-      { file: '10.jpg', title: 'Turnieje i treningi klubowe — zdjęcie 10' }
-      // ABY DODAĆ KOLEJNE ZDJĘCIE, DOPISZ PRZECINEK WYŻEJ I WKLEJ NOWĄ LINIJKĘ:
-      // ,{ file: '11.jpg', title: 'Twój własny podpis pod zdjęciem 11' }
+    const fallbackGallery = [
+      { fileName: 'Plakat1.jpg', caption: 'Komunikat — Mistrzostwa Mazowsza w Łochowie', date: 'Grudzień 2026' },
+      { fileName: 'Plakat2.jpg', caption: 'Komunikat — Mistrzostwa Mazowsza w Warszawie', date: 'Grudzień 2026' }
     ];
 
-    const grid = document.getElementById('gallery-grid');
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-    photos.forEach((photo) => {
-      const card = document.createElement('article');
-      card.className = 'group bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition flex flex-col';
-      card.innerHTML = `
-        <div class="relative aspect-[4/3] bg-forest-900 overflow-hidden cursor-pointer">
-          <img
-            src="${photo.file}"
-            alt="${photo.title}"
-            loading="lazy"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div style="display:none;" class="w-full h-full chess-pattern flex-col items-center justify-center p-6 text-center text-white">
-            <span class="text-gold-400 text-3xl mb-2">📷</span>
-            <p class="font-serif text-xl font-bold">Brak pliku ${photo.file}</p>
-            <p class="text-xs text-stone-300 mt-1">Wgraj <strong>${photo.file}</strong> do głównego folderu na GitHubie</p>
+    function escAttr(str) {
+      return escHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function openPhotoModal(src, caption) {
+      document.getElementById('photo-modal-img').src = src;
+      document.getElementById('photo-modal-caption').textContent = caption;
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    function renderGalleryCards(items) {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      (items || []).forEach((item) => {
+        const src = (item.fileName || '').trim();
+        if (!src) return;
+        const caption = item.caption || src;
+        const date = item.date || '';
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm group cursor-pointer flex flex-col';
+        card.onclick = () => openPhotoModal(src, `${caption}${date ? ' (' + date + ')' : ''}`);
+
+        card.innerHTML = `
+          <div class="aspect-[4/3] bg-forest-950 overflow-hidden">
+            <img
+              src="${escAttr(src)}"
+              alt="${escAttr(caption)}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-stone-400 text-xs p-4 text-center\\'>Brak pliku ${escHtml(src)}</div>';"
+            />
           </div>
-          <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-forest-950/80 text-white text-xs font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">
-            Powiększ 🔍
-          </span>
-        </div>
-        <div class="p-5">
-          <h2 class="font-semibold text-base text-forest-950">${photo.title}</h2>
-        </div>
-      `;
-
-      card.querySelector('.cursor-pointer').addEventListener('click', () => {
-        openLightbox(photo.file, photo.title);
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="font-bold text-sm text-forest-950 leading-snug">${escHtml(caption)}</p>
+            ${date ? `<span class="text-xs text-stone-500 mt-2">${escHtml(date)}</span>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
       });
-
-      grid.appendChild(card);
-    });
-
-    // Menu mobilne
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // Lightbox
-    function openLightbox(src, caption) {
-      const modal = document.getElementById('lightbox-modal');
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
-      modal.classList.remove('hidden');
     }
 
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
+    async function loadGalleryJson() {
+      try {
+        const res = await fetch('galeria.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Brak galeria.json');
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          renderGalleryCards(data);
+          return;
+        }
+      } catch (_) {}
+      renderGalleryCards(fallbackGallery);
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
+    loadGalleryJson();
   </script>
 </body>
 </html>
