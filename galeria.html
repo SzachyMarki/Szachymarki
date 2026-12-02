@@ -108,9 +108,16 @@
 
   <script>
     const fallbackGallery = [
-      { fileName: 'Plakat1.jpg', caption: 'Komunikat — Mistrzostwa Mazowsza w Łochowie', date: 'Grudzień 2026' },
-      { fileName: 'Plakat2.jpg', caption: 'Komunikat — Mistrzostwa Mazowsza w Warszawie', date: 'Grudzień 2026' }
+      { fileName: '1.jpg', caption: 'Nasza galeria', date: 'Grudzień 2026' },
+      { fileName: '2.jpg', caption: 'Nasza galeria', date: 'Grudzień 2026' }
     ];
+
+    function resolveGalleryPath(fileName) {
+      const clean = String(fileName || '').trim();
+      if (!clean) return '';
+      if (/^(https?:\/\/|\/|galeria\/)/i.test(clean)) return clean;
+      return `galeria/${clean}`;
+    }
 
     function escHtml(str) {
       return String(str || '')
@@ -139,9 +146,9 @@
       grid.innerHTML = '';
 
       (items || []).forEach((item) => {
-        const src = (item.fileName || '').trim();
+        const src = resolveGalleryPath(item.fileName);
         if (!src) return;
-        const caption = item.caption || src;
+        const caption = item.caption || item.fileName || src;
         const date = item.date || '';
 
         const card = document.createElement('article');

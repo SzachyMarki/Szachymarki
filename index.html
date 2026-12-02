@@ -666,6 +666,13 @@
       document.getElementById('poster-modal').classList.add('hidden');
     }
 
+    function resolveNewsPosterPath(posterFile) {
+      const clean = String(posterFile || '').trim();
+      if (!clean) return '';
+      if (/^(https?:\/\/|\/|wiadomosci\/)/i.test(clean)) return clean;
+      return `wiadomosci/${clean}`;
+    }
+
     function escHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -689,7 +696,7 @@
         desc: 'Turniej wojewódzki w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów) rozgrywany na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.',
         place: 'Pałac i Folwark Łochów, ul. Marii Konopnickiej 10',
         system: '9 rund, tempo 10 min + 5 s',
-        poster: 'Plakat1.jpg'
+        poster: 'wiadomosci/Plakat1.jpg'
       },
       {
         title: 'Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa',
@@ -698,7 +705,7 @@
         desc: 'Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (ul. Świderska 93, Białołęka) na dystansie 11 rund dla juniorów zrzeszonych w klubach mazowieckich.',
         place: 'SP nr 406, ul. Świderska 93, Warszawa',
         system: '11 rund, tempo 3 min + 2 s',
-        poster: 'Plakat2.jpg'
+        poster: 'wiadomosci/Plakat2.jpg'
       }
     ];
 
@@ -707,7 +714,7 @@
       container.innerHTML = '';
 
       (items || []).forEach((item) => {
-        const posterFile = (item.poster || '').trim();
+        const posterFile = resolveNewsPosterPath(item.poster);
         const detailsRows = [];
         if (item.place) detailsRows.push(`<li><strong>Miejsce:</strong> ${escHtml(item.place)}</li>`);
         if (item.system) detailsRows.push(`<li><strong>Tempo / system:</strong> ${escHtml(item.system)}</li>`);
