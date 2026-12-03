@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Klubu — Wiadomości i Galeria | szachymarki.pl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0b1911',
+              900: '#102418',
+              800: '#163322',
+              700: '#1f4730',
+              600: '#285c3e',
+            },
+            cream: {
+              50: '#fcfbf8',
+              100: '#f6f3eb',
+              200: '#ebe5d5',
+            },
+            gold: {
+              400: '#d4b26a',
+              500: '#c29b48',
+              600: '#a37e32',
+            },
+            emeraldClub: '#22a34a'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-50 text-forest-950 font-sans antialiased min-h-screen">
+
+  <!-- NAGŁÓWEK PANELU -->
+  <header class="bg-forest-950 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">
+          UKS TSz Zieloni Zielonka • Panel redakcyjny
+        </span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">
+          Panel Dodawania Wiadomości i Zdjęć
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onclick="resetDemoData()"
+          class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-stone-200 transition"
+        >
+          Przywróć przykładowe dane
+        </button>
+        <a
+          href="index.html"
+          class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs font-bold transition"
+        >
+          Wróć do strony głównej →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- INSTRUKCJA -->
+    <div class="bg-white rounded-3xl p-6 border border-stone-200/80 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-emeraldClub">Jak korzystać z panelu</p>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            1. Wybierz zakładkę <strong>Wiadomości</strong> lub <strong>Galeria</strong>.
+            2. Wpisz krótki opis na kartę oraz (opcjonalnie) pełny opis po kliknięciu wiadomości.
+            3. Kliknij w kartę wiadomości na podglądzie, aby zobaczyć pełny widok, a potem pobierz plik <strong>JSON</strong> (i ewentualnie zdjęcia).
+          </p>
+        </div>
+        <div id="toast-msg" class="hidden px-4 py-2.5 rounded-xl bg-emeraldClub/15 border border-emeraldClub text-forest-950 text-xs font-bold"></div>
+      </div>
+    </div>
+
+    <!-- PRZEŁĄCZNIK ZAKŁADEK -->
+    <div class="flex flex-wrap gap-3">
+      <button
+        id="tab-news-btn"
+        type="button"
+        onclick="switchTab('news')"
+        class="px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-forest-900 text-white"
+      >
+        📰 Wiadomości i komunikaty
+      </button>
+      <button
+        id="tab-gallery-btn"
+        type="button"
+        onclick="switchTab('gallery')"
+        class="px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-white hover:bg-stone-100 text-forest-950 border border-stone-200"
+      >
+        🖼️ Galeria zdjęć
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 1: WIADOMOŚCI I KOMUNIKATY                                   -->
+    <!-- =================================================================== -->
+    <section id="section-news" class="grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Formularz dodawania wiadomości -->
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Nowy wpis</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mt-1">
+            Dodaj wiadomość lub turniej
+          </h2>
+        </div>
+
+        <form id="news-form" class="space-y-4">
+          <div>
+            <label for="news-title" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Tytuł komunikatu / turnieju *
+            </label>
+            <input
+              id="news-title"
+              type="text"
+              required
+              placeholder="np. Turniej Mikołajkowy w Markach"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+            />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="news-date" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+                Data wydarzenia *
+              </label>
+              <input
+                id="news-date"
+                type="text"
+                required
+                placeholder="np. 6 grudnia 2026"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label for="news-tag" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+                Etykieta / tempo
+              </label>
+              <input
+                id="news-tag"
+                type="text"
+                placeholder="np. Turniej klasyfikacyjny"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="news-desc" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Krótki opis (widoczny na karcie) *
+            </label>
+            <textarea
+              id="news-desc"
+              rows="2"
+              required
+              placeholder="Krótka zajawka (1–2 zdania) na stronę główną..."
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="news-full-desc" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Pełny opis (po kliknięciu wiadomości)
+            </label>
+            <textarea
+              id="news-full-desc"
+              rows="5"
+              placeholder="Rozbudowany opis wydarzenia, regulamin, harmonogram rund, wpisowe lub ważne wskazówki..."
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+            ></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="news-place" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+                Miejsce (opcjonalnie)
+              </label>
+              <input
+                id="news-place"
+                type="text"
+                placeholder="np. ul. Lipowa 2E, Marki"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label for="news-system" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+                Tempo / system (opcjonalnie)
+              </label>
+              <input
+                id="news-system"
+                type="text"
+                placeholder="np. 7 rund, P'15"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="news-poster-file" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Plakat lub zdjęcie (opcjonalnie)
+            </label>
+            <input
+              id="news-poster-file"
+              type="file"
+              accept="image/*"
+              class="w-full text-xs text-stone-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-forest-900 file:text-white hover:file:bg-forest-800 cursor-pointer"
+            />
+            <p class="text-[11px] text-stone-500 mt-1">
+              Możesz też wpisać nazwę istniejącego pliku, np. <code class="bg-stone-100 px-1.5 py-0.5 rounded">Plakat1.jpg</code>:
+            </p>
+            <input
+              id="news-poster-name"
+              type="text"
+              placeholder="np. Plakat1.jpg"
+              class="mt-1.5 w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-forest-800 outline-none text-xs"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition shadow-md"
+          >
+            + Dodaj wpis do listy
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-stone-100 flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onclick="downloadJson('wiadomosci.json', newsItems)"
+            class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs transition"
+          >
+            ⬇️ Pobierz wiadomosci.json
+          </button>
+          <button
+            type="button"
+            onclick="copyJson('wiadomosci.json', newsItems)"
+            class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-forest-900 font-bold text-xs transition"
+          >
+            Kopiuj JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Podgląd listy wiadomości -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">
+            Podgląd wiadomości (<span id="news-count">0</span>)
+          </h2>
+          <span class="text-xs text-stone-500">Kliknij kartę, aby zobaczyć pełny opis</span>
+        </div>
+
+        <div id="news-list" class="grid sm:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 2: GALERIA ZDJĘĆ                                           -->
+    <!-- =================================================================== -->
+    <section id="section-gallery" class="hidden grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Formularz dodawania zdjęć -->
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Nowe zdjęcia</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 mt-1">
+            Dodaj zdjęcia do galerii
+          </h2>
+        </div>
+
+        <form id="gallery-form" class="space-y-4">
+          <div>
+            <label for="gallery-files" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Wybierz jedno lub kilka zdjęć *
+            </label>
+            <input
+              id="gallery-files"
+              type="file"
+              accept="image/*"
+              multiple
+              required
+              class="w-full text-xs text-stone-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-forest-900 file:text-white hover:file:bg-forest-800 cursor-pointer"
+            />
+            <p class="text-[11px] text-stone-500 mt-1">
+              Panel automatycznie dopasuje rozmiar zdjęcia (max 1200 px), aby szybko się ładowało.
+            </p>
+          </div>
+
+          <div>
+            <label for="gallery-caption" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Podpis zdjęcia / wydarzenia *
+            </label>
+            <input
+              id="gallery-caption"
+              type="text"
+              required
+              placeholder="np. Zajęcia poniedziałkowe w Markach"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="gallery-date" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-1.5">
+              Data (opcjonalnie)
+            </label>
+            <input
+              id="gallery-date"
+              type="text"
+              placeholder="np. Grudzień 2026"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20 outline-none text-sm"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition shadow-md"
+          >
+            + Dodaj do galerii
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-stone-100 space-y-2.5">
+          <button
+            type="button"
+            onclick="downloadAllGalleryImages()"
+            class="w-full py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs transition"
+          >
+            🖼️ Pobierz wszystkie nowe zdjęcia (JPG)
+          </button>
+          <div class="flex gap-2.5">
+            <button
+              type="button"
+              onclick="downloadJson('galeria.json', galleryItems.map(({dataUrl, ...rest}) => rest))"
+              class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs transition"
+            >
+              ⬇️ Pobierz galeria.json
+            </button>
+            <button
+              type="button"
+              onclick="copyJson('galeria.json', galleryItems.map(({dataUrl, ...rest}) => rest))"
+              class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-forest-900 font-bold text-xs transition"
+            >
+              Kopiuj JSON
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podgląd galerii -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">
+            Podgląd galerii (<span id="gallery-count">0</span>)
+          </h2>
+          <span class="text-xs text-stone-500">Podgląd na żywo</span>
+        </div>
+
+        <div id="gallery-list" class="grid sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PODGLĄDU PEŁNEJ WIADOMOŚCI -->
+  <div id="news-preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closeNewsModal();">
+    <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col">
+      <div id="news-modal-img-wrap" class="hidden bg-forest-950 max-h-64 overflow-hidden shrink-0">
+        <img id="news-modal-img" src="" alt="" class="w-full h-64 object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="news-modal-date" class="px-3 py-1 rounded-full bg-forest-800/10 text-forest-800"></span>
+          <span id="news-modal-tag" class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600"></span>
+        </div>
+        <h3 id="news-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-forest-950"></h3>
+        <p id="news-modal-body" class="text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line"></p>
+        <div id="news-modal-meta" class="pt-3 border-t border-stone-100 text-xs text-stone-600 space-y-1"></div>
+        <div class="pt-2 flex justify-end">
+          <button type="button" onclick="closeNewsModal()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">
+            Zamknij podgląd
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_NEWS_KEY = 'szachymarki_panel_news_v2';
+    const STORAGE_GALLERY_KEY = 'szachymarki_panel_gallery_v2';
+
+    const defaultNews = [
+      {
+        id: 'n-1',
+        title: 'Mistrzostwa Mazowsza Juniorów w Szachach Szybkich — Łochów',
+        date: '5 grudnia 2026',
+        tag: 'Szachy Szybkie P\'10+5',
+        desc: 'Turniej wojewódzki w Pałacu i Folwarku Łochów na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.',
+        fullDesc: 'Zapraszamy zawodników klubu na Mistrzostwa Mazowsza Juniorów w Szachach Szybkich rozgrywane w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów).\n\nRozgrywki odbędą się na dystansie 9 rund tempem 10 minut + 5 sekund na ruch w poszczególnych grupach wiekowych. Zgłoszenia zbiorowe przyjmuje trener klubu — prosimy o potwierdzenie udziału z wyprzedzeniem.',
+        place: 'Pałac i Folwark Łochów, ul. Marii Konopnickiej 10',
+        system: '9 rund, tempo 10 min + 5 s',
+        poster: 'Plakat1.jpg',
+        previewUrl: 'Plakat1.jpg'
+      },
+      {
+        id: 'n-2',
+        title: 'Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych — Warszawa',
+        date: '13 grudnia 2026',
+        tag: 'Szachy Błyskawiczne P\'3+2',
+        desc: 'Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (Białołęka) na dystansie 11 rund dla juniorów.',
+        fullDesc: 'Mistrzostwa Mazowsza Juniorów w Szachach Błyskawicznych odbędą się w Szkole Podstawowej nr 406 w Warszawie (ul. Świderska 93, Białołęka).\n\nZawodnicy rozegrają 11 rund tempem 3 minuty + 2 sekundy na ruch. Zachęcamy do zabrania kompletu niezbędnych dokumentów zawodniczych oraz zgłoszenia chęci startu u trenera.',
+        place: 'SP nr 406, ul. Świderska 93, Warszawa',
+        system: '11 rund, tempo 3 min + 2 s',
+        poster: 'Plakat2.jpg',
+        previewUrl: 'Plakat2.jpg'
+      }
+    ];
+
+    const defaultGallery = [
+      {
+        id: 'g-1',
+        fileName: 'Plakat1.jpg',
+        caption: 'Komunikat — Mistrzostwa Mazowsza w Łochowie',
+        date: 'Grudzień 2026',
+        previewUrl: 'Plakat1.jpg',
+        isNewUpload: false
+      },
+      {
+        id: 'g-2',
+        fileName: 'Plakat2.jpg',
+        caption: 'Komunikat — Mistrzostwa Mazowsza w Warszawie',
+        date: 'Grudzień 2026',
+        previewUrl: 'Plakat2.jpg',
+        isNewUpload: false
+      }
+    ];
+
+    let newsItems = loadFromStorage(STORAGE_NEWS_KEY, defaultNews);
+    let galleryItems = loadFromStorage(STORAGE_GALLERY_KEY, defaultGallery);
+    let pendingPosterDataUrl = '';
+    let pendingPosterFileName = '';
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_NEWS_KEY, JSON.stringify(newsItems));
+        localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify(galleryItems));
+      } catch {
+        showToast('Uwaga: pamięć przeglądarki jest pełna — pobierz pliki JSON/JPG.', true);
+      }
+    }
+
+    function showToast(message, isWarn = false) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = message;
+      el.className = `px-4 py-2.5 rounded-xl text-xs font-bold border ${
+        isWarn
+          ? 'bg-amber-100 border-amber-300 text-amber-950'
+          : 'bg-emeraldClub/15 border-emeraldClub text-forest-950'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function switchTab(tab) {
+      const newsSec = document.getElementById('section-news');
+      const galSec = document.getElementById('section-gallery');
+      const newsBtn = document.getElementById('tab-news-btn');
+      const galBtn = document.getElementById('tab-gallery-btn');
+
+      if (tab === 'news') {
+        newsSec.classList.remove('hidden');
+        galSec.classList.add('hidden');
+        newsBtn.className = 'px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-forest-900 text-white';
+        galBtn.className = 'px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-white hover:bg-stone-100 text-forest-950 border border-stone-200';
+      } else {
+        galSec.classList.remove('hidden');
+        newsSec.classList.add('hidden');
+        galBtn.className = 'px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-forest-900 text-white';
+        newsBtn.className = 'px-6 py-3.5 rounded-2xl font-bold text-sm transition shadow-sm bg-white hover:bg-stone-100 text-forest-950 border border-stone-200';
+      }
+    }
+
+    function resetDemoData() {
+      newsItems = JSON.parse(JSON.stringify(defaultNews));
+      galleryItems = JSON.parse(JSON.stringify(defaultGallery));
+      saveState();
+      renderNews();
+      renderGallery();
+      showToast('Przywrócono przykładowe dane klubowe.');
+    }
+
+    function resizeImageFile(file, maxSide = 1200, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_');
+            resolve({
+              dataUrl,
+              fileName: `${baseName || 'zdjecie'}.jpg`
+            });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('news-poster-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const resized = await resizeImageFile(file, 1200, 0.85);
+        pendingPosterDataUrl = resized.dataUrl;
+        pendingPosterFileName = resized.fileName;
+        document.getElementById('news-poster-name').value = resized.fileName;
+        showToast(`Przygotowano grafikę: ${resized.fileName}`);
+      } catch {
+        showToast('Nie udało się odczytać wybranego pliku graficznego.', true);
+      }
+    });
+
+    document.getElementById('news-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('news-title').value.trim();
+      const date = document.getElementById('news-date').value.trim();
+      const tag = document.getElementById('news-tag').value.trim() || 'Aktualność klubowa';
+      const desc = document.getElementById('news-desc').value.trim();
+      const fullDesc = document.getElementById('news-full-desc').value.trim();
+      const place = document.getElementById('news-place').value.trim();
+      const system = document.getElementById('news-system').value.trim();
+      const posterName = document.getElementById('news-poster-name').value.trim() || pendingPosterFileName || '';
+
+      const item = {
+        id: 'n-' + Date.now(),
+        title,
+        date,
+        tag,
+        desc,
+        fullDesc,
+        place,
+        system,
+        poster: posterName,
+        previewUrl: pendingPosterDataUrl || posterName || ''
+      };
+
+      newsItems.unshift(item);
+      pendingPosterDataUrl = '';
+      pendingPosterFileName = '';
+      e.target.reset();
+      saveState();
+      renderNews();
+      showToast('Dodano nową wiadomość do podglądu!');
+    });
+
+    function deleteNews(id) {
+      newsItems = newsItems.filter(item => item.id !== id);
+      saveState();
+      renderNews();
+      showToast('Usunięto wiadomość.');
+    }
+
+    function openNewsPreviewById(id) {
+      const item = newsItems.find(n => n.id === id);
+      if (!item) return;
+
+      const imgWrap = document.getElementById('news-modal-img-wrap');
+      const imgEl = document.getElementById('news-modal-img');
+      if (item.previewUrl) {
+        imgEl.src = item.previewUrl;
+        imgEl.alt = item.title;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      document.getElementById('news-modal-date').textContent = item.date;
+      document.getElementById('news-modal-tag').textContent = item.tag || 'Aktualność';
+      document.getElementById('news-modal-title').textContent = item.title;
+      document.getElementById('news-modal-body').textContent = item.fullDesc || item.desc;
+
+      const metaLines = [];
+      if (item.place) metaLines.push(`<p><strong>Miejsce:</strong> ${escapeHtml(item.place)}</p>`);
+      if (item.system) metaLines.push(`<p><strong>Tempo / system:</strong> ${escapeHtml(item.system)}</p>`);
+      document.getElementById('news-modal-meta').innerHTML = metaLines.join('');
+
+      document.getElementById('news-preview-modal').classList.remove('hidden');
+    }
+
+    function closeNewsModal() {
+      document.getElementById('news-preview-modal').classList.add('hidden');
+    }
+
+    function renderNews() {
+      const listEl = document.getElementById('news-list');
+      document.getElementById('news-count').textContent = newsItems.length;
+      listEl.innerHTML = '';
+
+      newsItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between cursor-pointer hover:border-forest-700/50 transition';
+        card.onclick = () => openNewsPreviewById(item.id);
+
+        const imgHtml = item.previewUrl
+          ? `<div class="relative bg-forest-950 aspect-[16/10] overflow-hidden">
+               <img src="${escapeAttr(item.previewUrl)}" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none';" />
+             </div>`
+          : '';
+
+        const hasFull = Boolean((item.fullDesc || '').trim());
+
+        card.innerHTML = `
+          <div>
+            ${imgHtml}
+            <div class="p-5">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-forest-800/10 text-forest-800">${escapeHtml(item.date)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-600">${escapeHtml(item.tag)}</span>
+                ${hasFull ? '<span class="px-2.5 py-0.5 rounded-full bg-emeraldClub/15 text-forest-900">Ma pełny opis</span>' : ''}
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest-950 leading-snug">${escapeHtml(item.title)}</h3>
+              <p class="text-xs text-stone-600 leading-relaxed mt-2">${escapeHtml(item.desc)}</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 bg-cream-50 border-t border-stone-100 flex items-center justify-between text-xs">
+            <span class="text-forest-800 font-semibold">Otwórz pełny opis →</span>
+            <button type="button" onclick="event.stopPropagation(); deleteNews('${escapeAttr(item.id)}')" class="text-red-700 hover:text-red-900 font-bold shrink-0 ml-2">
+              Usuń
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('gallery-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('gallery-files');
+      const caption = document.getElementById('gallery-caption').value.trim();
+      const date = document.getElementById('gallery-date').value.trim() || 'Grudzień 2026';
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      let added = 0;
+      for (const file of files) {
+        try {
+          const resized = await resizeImageFile(file, 1200, 0.84);
+          galleryItems.unshift({
+            id: 'g-' + Date.now() + '-' + added,
+            fileName: resized.fileName,
+            caption,
+            date,
+            previewUrl: resized.dataUrl,
+            dataUrl: resized.dataUrl,
+            isNewUpload: true
+          });
+          added++;
+        } catch {
+          showToast(`Pominięto plik: ${file.name}`, true);
+        }
+      }
+
+      e.target.reset();
+      saveState();
+      renderGallery();
+      if (added > 0) {
+        showToast(`Dodano ${added} ${added === 1 ? 'zdjęcie' : 'zdjęć'} do galerii!`);
+      }
+    });
+
+    function deleteGalleryItem(id) {
+      galleryItems = galleryItems.filter(item => item.id !== id);
+      saveState();
+      renderGallery();
+      showToast('Usunięto zdjęcie z galerii.');
+    }
+
+    function renderGallery() {
+      const listEl = document.getElementById('gallery-list');
+      document.getElementById('gallery-count').textContent = galleryItems.length;
+      listEl.innerHTML = '';
+
+      galleryItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="aspect-square bg-forest-950 overflow-hidden">
+              <img src="${escapeAttr(item.previewUrl)}" alt="${escapeAttr(item.caption)}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5">
+              <p class="text-xs font-bold text-forest-950 leading-snug">${escapeHtml(item.caption)}</p>
+              <p class="text-[11px] text-stone-500 mt-1">${escapeHtml(item.date)} • ${escapeHtml(item.fileName)}</p>
+            </div>
+          </div>
+          <div class="px-3.5 py-2 bg-cream-50 border-t border-stone-100 flex justify-end">
+            <button type="button" onclick="deleteGalleryItem('${escapeAttr(item.id)}')" class="text-[11px] font-bold text-red-700 hover:text-red-900">
+              Usuń
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function downloadJson(filename, data) {
+      const cleanData = data.map(({ previewUrl, dataUrl, isNewUpload, id, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(cleanData, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Pobrano plik ${filename}`);
+    }
+
+    async function copyJson(filename, data) {
+      const cleanData = data.map(({ previewUrl, dataUrl, isNewUpload, id, ...rest }) => rest);
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(cleanData, null, 2));
+        showToast(`Skopiowano zawartość ${filename} do schowka!`);
+      } catch {
+        showToast('Nie udało się skopiować do schowka — użyj przycisku Pobierz.', true);
+      }
+    }
+
+    function downloadAllGalleryImages() {
+      const newPhotos = galleryItems.filter(item => item.isNewUpload && item.dataUrl);
+      if (!newPhotos.length) {
+        showToast('Brak nowych wgranych zdjęć do pobrania.', true);
+        return;
+      }
+      newPhotos.forEach((photo, idx) => {
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = photo.dataUrl;
+          a.download = photo.fileName || `zdjecie_${idx + 1}.jpg`;
+          a.click();
+        }, idx * 250);
+      });
+      showToast(`Rozpoczęto pobieranie ${newPhotos.length} zdjęć JPG.`);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    renderNews();
+    renderGallery();
+  </script>
+</body>
+</html>
