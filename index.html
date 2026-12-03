@@ -286,7 +286,7 @@
           </h2>
         </div>
         <p class="text-sm text-stone-600 max-w-md">
-          Kliknij plakat, aby otworzyć pełny podgląd komunikatu, lub rozwiń szczegóły turniejowe.
+          Kliknij wiadomość, aby przeczytać pełny opis i szczegóły organizacyjne, lub powiększ plakat.
         </p>
       </div>
 
@@ -629,8 +629,41 @@
     </div>
   </footer>
 
+  <!-- MODAL PEŁNEGO OPISU WIADOMOŚCI -->
+  <div id="news-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closeNewsDetailModal();">
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-2xl max-h-[90vh] flex flex-col">
+      <div id="news-detail-img-wrap" class="hidden relative bg-forest-950 max-h-72 overflow-hidden shrink-0">
+        <img id="news-detail-img" src="" alt="" class="w-full h-72 object-cover" />
+        <button id="news-detail-zoom-btn" type="button" class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-forest-950/85 hover:bg-forest-900 text-white text-xs font-semibold backdrop-blur-sm transition">
+          Powiększ plakat 🔍
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest-700">
+            <span id="news-detail-date" class="px-3 py-1 rounded-full bg-forest-800/10"></span>
+            <span id="news-detail-tag" class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600"></span>
+          </div>
+          <button type="button" onclick="closeNewsDetailModal()" class="px-3.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-forest-950 text-xs font-bold transition">
+            Zamknij ✕
+          </button>
+        </div>
+
+        <h3 id="news-detail-title" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-950 leading-tight"></h3>
+
+        <div id="news-detail-body" class="text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line"></div>
+
+        <div class="bg-cream-50 rounded-2xl p-4 sm:p-5 border border-stone-200/80">
+          <p class="text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">Szczegóły organizacyjne i zgłoszenia</p>
+          <ul id="news-detail-meta" class="text-xs sm:text-sm text-stone-700 space-y-1.5"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PODGLĄDU PLAKATU -->
-  <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closePosterModal();">
+  <div id="poster-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target === this) closePosterModal();">
     <div class="relative max-w-3xl w-full bg-forest-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
         <h4 id="poster-modal-title" class="font-bold text-sm sm:text-base pr-4"></h4>
@@ -694,6 +727,7 @@
         date: '5 grudnia 2026',
         tag: 'Szachy Szybkie P\'10+5',
         desc: 'Turniej wojewódzki w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów) rozgrywany na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.',
+        fullDesc: 'Turniej wojewódzki w Pałacu i Folwarku Łochów (ul. Marii Konopnickiej 10, 07-130 Łochów) rozgrywany na dystansie 9 rund w grupach wiekowych od C/D-8 do C/D-18.\n\nTempo gry wynosi 10 minut + 5 sekund na posunięcie. Zgłoszenia zawodników klubu przyjmuje trener oraz sekretariat mailowy.',
         place: 'Pałac i Folwark Łochów, ul. Marii Konopnickiej 10',
         system: '9 rund, tempo 10 min + 5 s',
         poster: 'wiadomosci/Plakat1.jpg'
@@ -703,28 +737,73 @@
         date: '13 grudnia 2026',
         tag: 'Szachy Błyskawiczne P\'3+2',
         desc: 'Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (ul. Świderska 93, Białołęka) na dystansie 11 rund dla juniorów zrzeszonych w klubach mazowieckich.',
+        fullDesc: 'Dynamiczny turniej mistrzowski w SP nr 406 w Warszawie (ul. Świderska 93, Białołęka) na dystansie 11 rund dla juniorów zrzeszonych w klubach mazowieckich.\n\nTempo gry wynosi 3 minuty + 2 sekundy na posunięcie. Prosimy o wcześniejsze potwierdzenie udziału u trenera klubu.',
         place: 'SP nr 406, ul. Świderska 93, Warszawa',
         system: '11 rund, tempo 3 min + 2 s',
         poster: 'wiadomosci/Plakat2.jpg'
       }
     ];
 
+    let loadedNewsItems = [];
+
+    function openNewsDetailModal(index) {
+      const item = loadedNewsItems[index];
+      if (!item) return;
+
+      const posterFile = resolveNewsPosterPath(item.poster);
+      const imgWrap = document.getElementById('news-detail-img-wrap');
+      const imgEl = document.getElementById('news-detail-img');
+      const zoomBtn = document.getElementById('news-detail-zoom-btn');
+
+      if (posterFile) {
+        imgEl.src = posterFile;
+        imgEl.alt = `Plakat: ${item.title}`;
+        imgEl.onerror = () => imgWrap.classList.add('hidden');
+        imgWrap.classList.remove('hidden');
+        zoomBtn.onclick = () => openPosterModal(posterFile, `${item.title} (${item.date})`);
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      document.getElementById('news-detail-date').textContent = item.date || '';
+      document.getElementById('news-detail-tag').textContent = item.tag || 'Aktualność';
+      document.getElementById('news-detail-title').textContent = item.title || '';
+      document.getElementById('news-detail-body').textContent = (item.fullDesc || '').trim() || item.desc || '';
+
+      const detailsRows = [];
+      if (item.place) detailsRows.push(`<li><strong>Miejsce:</strong> ${escHtml(item.place)}</li>`);
+      if (item.system) detailsRows.push(`<li><strong>Tempo / system:</strong> ${escHtml(item.system)}</li>`);
+      detailsRows.push('<li><strong>Zgłoszenia klubowe:</strong> przez trenera lub mailowo na <em>uks.tsz.zielonizielonka@gmail.com</em></li>');
+      document.getElementById('news-detail-meta').innerHTML = detailsRows.join('');
+
+      document.getElementById('news-detail-modal').classList.remove('hidden');
+    }
+
+    function closeNewsDetailModal() {
+      document.getElementById('news-detail-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePosterModal();
+        closeNewsDetailModal();
+      }
+    });
+
     function renderNewsCards(items) {
+      loadedNewsItems = items || [];
       const container = document.getElementById('news-container');
       container.innerHTML = '';
 
-      (items || []).forEach((item) => {
+      loadedNewsItems.forEach((item, index) => {
         const posterFile = resolveNewsPosterPath(item.poster);
-        const detailsRows = [];
-        if (item.place) detailsRows.push(`<li><strong>Miejsce:</strong> ${escHtml(item.place)}</li>`);
-        if (item.system) detailsRows.push(`<li><strong>Tempo / system:</strong> ${escHtml(item.system)}</li>`);
-        detailsRows.push('<li><strong>Zgłoszenia klubowe:</strong> przez trenera lub mailowo na <em>uks.tsz.zielonizielonka@gmail.com</em></li>');
 
         const article = document.createElement('article');
-        article.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col';
+        article.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-md hover:border-forest-700/40 transition flex flex-col cursor-pointer group';
+        article.onclick = () => openNewsDetailModal(index);
 
         const posterBlock = posterFile
-          ? `<div class="relative bg-forest-950 aspect-[16/10] overflow-hidden group cursor-pointer" onclick="openPosterModal('${escAttr(posterFile)}', '${escAttr(item.title)} (${escAttr(item.date)})')">
+          ? `<div class="relative bg-forest-950 aspect-[16/10] overflow-hidden">
                <img
                  src="${escAttr(posterFile)}"
                  alt="Plakat: ${escAttr(item.title)}"
@@ -736,9 +815,13 @@
                  <p class="font-serif text-2xl font-bold">${escHtml(item.title)}</p>
                  <p class="text-sm text-stone-300 mt-1">${escHtml(item.date)}</p>
                </div>
-               <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-forest-950/85 text-white text-xs font-semibold backdrop-blur-sm">
+               <button
+                 type="button"
+                 onclick="event.stopPropagation(); openPosterModal('${escAttr(posterFile)}', '${escAttr(item.title)} (${escAttr(item.date)})');"
+                 class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-forest-950/85 hover:bg-forest-900 text-white text-xs font-semibold backdrop-blur-sm transition"
+               >
                  Powiększ plakat 🔍
-               </span>
+               </button>
              </div>`
           : '';
 
@@ -750,22 +833,16 @@
                 <span class="px-3 py-1 rounded-full bg-forest-800/10">${escHtml(item.date)}</span>
                 <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600">${escHtml(item.tag || 'Aktualność')}</span>
               </div>
-              <h3 class="font-serif text-2xl font-bold text-forest-950">
+              <h3 class="font-serif text-2xl font-bold text-forest-950 group-hover:text-forest-800 transition">
                 ${escHtml(item.title)}
               </h3>
               <p class="text-stone-600 text-sm leading-relaxed mt-3">
                 ${escHtml(item.desc)}
               </p>
+            </div>
 
-              <details class="mt-4 group bg-cream-50 rounded-2xl p-4 border border-stone-200/80">
-                <summary class="cursor-pointer font-semibold text-sm text-forest-900 flex items-center justify-between">
-                  <span>Szczegóły organizacyjne i zgłoszenia</span>
-                  <span class="text-gold-600 group-open:rotate-180 transition">▼</span>
-                </summary>
-                <ul class="mt-3 pt-3 border-t border-stone-200/80 text-xs text-stone-700 space-y-1.5">
-                  ${detailsRows.join('')}
-                </ul>
-              </details>
+            <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-forest-800">
+              <span class="group-hover:text-gold-600 transition">Czytaj pełny opis i szczegóły →</span>
             </div>
           </div>
         `;
@@ -778,8 +855,9 @@
         const res = await fetch('wiadomosci.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Brak wiadomosci.json');
         const data = await res.json();
-        if (Array.isArray(data) && data.length) {
-          renderNewsCards(data);
+        const list = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        if (list.length) {
+          renderNewsCards(list);
           return;
         }
       } catch (_) {}
